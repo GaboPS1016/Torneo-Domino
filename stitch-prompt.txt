@@ -1,0 +1,191 @@
+# Google Stitch Frontend Prompt - Torneo de Dominó 32 Parejas
+
+## Contexto
+Aplicación web para gestionar y visualizar un torneo de domino de 32 parejas en tiempo real. La aplicación tiene dos modos: pantalla pública (solo lectura, para TV/proyector) y panel de administración (protegido con contraseña).
+
+## Stack Solicitado
+- **Framework**: React + Vite
+- **Estilos**: Tailwind CSS
+- **Hosting**: Firebase Hosting / Vercel / Netlify (estático)
+- **Backend como servicio**: Firebase Auth + Realtime Database o Supabase
+- **Autenticación**: Solo cuenta de administrador manual en consola del servicio
+- **Modo claro y modo oscuro**
+
+## Estructura de Rutas
+- `/publica` - Vista solo lectura del bracket del torneo
+- `/admin` - Panel protegido para gestión completa
+
+## Especificaciones Funcionales Incluidas
+
+### SF-01: Rutas separadas
+- Ruta `/publica` (solo lectura)
+- Ruta `/admin` (protegida, requiere contraseña, redirección login sin sesión)
+
+### SF-02: Autenticación del administrador
+- Acceso a `/admin` requiere contraseña
+- Sin sesión activa → redirigir al login
+- Cuenta de administrador creada manualmente en consola del servicio (ST-09)
+
+### SF-03: Configuración del torneo
+- Dar de alta las 32 parejas
+- Generar automáticamente las llaves de la Ronda 1
+- O asignarlas manualmente
+
+### SF-05: Generación de llaves
+- 31 partidas totales distribuidas en rondas:
+  - Ronda 1: 16 partidas
+  - Ronda 2: 8 partidas
+  - Ronda 3: 4 partidas
+  - Ronda 4: 2 partidas
+  - Final: 1 partida
+- Configuración de relaciones de avance entre partidas (siguientePartidaId, slotSiguiente)
+
+### SF-06: Registro de resultados
+- Registrar marcador y ganador de cada partida
+- Al confirmar, la partida pasa a estado "jugada"
+- El ganador se coloca automáticamente en la partida siguiente, en el slot correspondiente
+
+### SF-07: Validación de partidas
+- No se puede registrar un ganador si la partida no tiene ambas parejas asignadas
+
+### SF-08: Corrección de resultados
+- Revertir una partida ya jugada
+- Recalcular las rondas siguientes
+
+### SF-09: Finalización
+- Al completarse la final, asignar campeón y subcampeón
+- Cambiar estado del torneo a "finalizado"
+
+### SF-10: Publicación
+- Admin controla cuándo el torneo es visible al público (flag `publicado`)
+- Mientras `publicado` sea false, `/publica` muestra pantalla de espera
+
+### SF-11: Visualización pública
+- Renderiza las llaves en modo lectura con nombres de parejas, marcadores y ganadores
+- No expone ningún control de edición
+- Sincronización en tiempo real sin recargar la página (SF-12)
+- La pantalla pública es de solo lectura (SF-09, SNF-03)
+
+### SF-12: Sincronización en tiempo real
+- La pantalla pública se suscribe a los cambios del documento del torneo
+- Se re-renderiza automáticamente sin recargar la página
+- Tiempo de actualización < 2 segundos (ST-04)
+
+### SF-13: Respaldo
+- Exportar el estado del torneo a JSON
+- Importar el estado desde JSON para restaurarlo
+
+### SF-14: Cierre de sesión
+- El admin debe poder cerrar sesión manualmente
+
+## Especificaciones Técnicas Incluidas
+
+### ST-01: Arquitectura sin backend propio
+- Frontend estático + servicio gestionado (Firebase o Supabase)
+- Auth, base de datos y realtime en la nube
+
+### ST-02: Modelo de datos
+- Un único documento raíz "torneo" que contiene:
+  - parejas
+  - partidas
+  - estado del torneo
+  - campeón y subcampeón
+  - metadatos (flag publicado, etc.)
+
+### ST-03: Reglas de seguridad
+- Lectura pública del documento del torneo
+- Escritura restringida al UID del administrador autenticado
+
+### ST-04: Tiempo de actualización
+- Los cambios deben reflejarse en `/publica` en menos de 2 segundos
+
+### ST-05: Compatibilidad
+- Navegadores modernos en desktop y móvil
+
+### ST-06: Despliegue
+- Hosting estático (Firebase Hosting, Vercel o Netlify)
+
+### ST-07: Stack propuesto
+- React + Vite + Tailwind CSS
+- Firebase Auth + Realtime Database (o Supabase como alternativa)
+
+### ST-08: Sin dependencia de localStorage
+- La fuente de verdad es el servicio gestionado (no guardar estado del torneo en localStorage)
+
+### ST-09: Sin registro público de usuarios
+- La cuenta de administrador se crea manualmente en la consola del servicio
+
+## Especificaciones No Funcionales Incluidas
+
+### SNF-01: Usabilidad
+- Registrar un resultado debe tomar menos de 15 segundos
+
+### SNF-02: Robustez
+- El sistema debe permitir recuperar el estado desde un JSON exportado
+
+### SNF-03: Seguridad
+- La pantalla pública no recibe credenciales ni puede escribir
+
+### SNF-04: Mantenibilidad
+- Código organizado por módulos: auth, configuración, partidas, visualización, respaldo
+
+## Requisitos de Interfaz de Usuario
+
+### Pantalla Pública (`/publica`)
+- A pantalla completa, sin barras laterales
+- Mostrar bracket/llaves del torneo
+- Nombre de cada pareja (único, no nombre de ambas personas)
+- Marcadores y ganadores de partidas ya completadas
+- Modo claro y modo oscuro
+- Cuando `publicado` es false: mostrar pantalla de espera
+- Actualizaciones en tiempo real automaticas
+
+### Panel de Administración (`/admin`)
+- Formulario para dar de alta 32 parejas
+- Botón para generar automáticamente las 31 partidas
+- Vista de partidas agrupadas por ronda
+- Formulario para registrar marcador y ganador
+- Botón "Publicar torneo" para cambiar el flag `publicado`
+- Exportar/importar estado a/desde JSON
+- Cerrar sesión manualmente
+- Validaciones en tiempo real
+
+## Flujo Completo a Considerar
+1. Admin entra, se autentica con contraseña
+2. Admin da de alta 32 parejas
+3. Admin genera automáticamente las 31 partidas de la ronda 1
+4. Admin presiona "Publicar torneo" (flag publicado = true)
+5. Pantalla pública muestra el bracket actual
+6. Admin registra resultados de cada partida (marcador + ganador)
+7. El ganador avanza automáticamente al slot correspondiente de la siguiente ronda
+8. Al completar una ronda, se habilitan las partidas de la siguiente
+9. Cuando se completa la final, se asigna campeón y subcampeón
+10. Torneo cambia a estado "finalizado"
+11. En cualquier momento, admin puede revertir una partida jugada
+12. Admin puede exportar estado a JSON en cualquier momento
+13. Cuando publicado = false, pantalla pública muestra mensaje de espera
+
+## Formato del Prompt para Google Stitch
+```
+Create a React + Vite + Tailwind CSS frontend application for a domino tournament with 32 pairs. The app has two routes:
+- /publica: Full-screen public view showing the tournament bracket in real-time, read-only mode, with dark/light mode support
+- /admin: Protected admin panel with password authentication
+
+Key features:
+- Manage 32 pairs, auto-generate 31 matches across 5 rounds (16→8→4→2→1)
+- Record match results (score + winner), auto-advance winners to next matches
+- Publish/unpublish tournament flag controls public visibility
+- Real-time synchronization for public screen (< 2s update time)
+- Export/import tournament state as JSON
+- Public screen is read-only, admin panel has full controls
+- Organize code in modules: auth, configuration, matches, display, backup
+- Use Firebase Auth + Realtime Database or Supabase for backend
+- Static hosting on Firebase Hosting/Vercel/Netlify
+- NO localStorage for tournament state - source of truth is the managed service
+- Support Spanish language throughout
+- Include validation: cannot record winner if both pairs not assigned
+- Support match reversal with recalculation of subsequent rounds
+- Display champion/runner-up when final is complete
+```
+
+Este prompt está listo para ser usado con Google Stitch o cualquier generador de frontend AI que soporte especificaciones detalladas como estas.

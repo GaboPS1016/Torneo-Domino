@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneo de Dominó — Pantalla Pública</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C69214',
+        'on-accent': '#1A1B23',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#1E40AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#172554',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0369A1',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6F8FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F7',
+        'light-surface-container': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EE',
+        'light-surface-container-highest': '#D2DCE8',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    .domino-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(23, 37, 84, 0.05) 0%, rgba(246, 248, 251, 0) 320px),
+        radial-gradient(rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 24px 24px;
+    }
+    .dark .domino-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(17, 19, 27, 0) 340px),
+        radial-gradient(rgba(183, 196, 255, 0.11) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter ease-surface-enter">
+  <div class="min-h-[1024px] flex flex-col domino-backdrop" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra superior de transmisión pública (sin barras laterales, solo lectura) -->
+    <header class="sticky top-0 z-20 bg-light-primary-container dark:bg-dark-surface-container-high text-light-on-primary-container dark:text-dark-on-surface border-b-4 border-accent px-gutter-lg py-gutter-md">
+      <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-accent text-on-accent flex items-center justify-center">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="9" cy="7" r="1.2" fill="currentColor"></circle><circle cx="15" cy="7" r="1.2" fill="currentColor"></circle><circle cx="12" cy="17" r="1.2" fill="currentColor"></circle></svg>
+          </div>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-primary-container dark:text-dark-on-surface">
+              <span data-design-text-token="headline-md">Torneo de Dominó</span>
+            </h1>
+            <p class="font-body text-body-md text-light-on-primary-container dark:text-dark-on-surface-variant">
+              <span data-design-text-token="body-md">Llave oficial de eliminación directa</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Indicador de sincronización en tiempo real (< 2s) -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">En vivo · Tiempo real</span>
+          </span>
+
+          <!-- Estado del torneo -->
+          <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="accent" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+            <span data-design-text-token="label-md">Campeón definido</span>
+          </span>
+
+          <!-- Alternar vista de espera (publicado = false) para demostración -->
+          <button id="toggle-publicado-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span id="toggle-publicado-label" data-design-text-token="label-lg">Vista en espera</span>
+          </button>
+
+          <!-- Alternar modo claro / oscuro -->
+          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cambiar entre modo claro y modo oscuro" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">
+            <svg id="theme-icon-moon" class="w-5 h-5 shrink-0 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <svg id="theme-icon-sun" class="w-5 h-5 shrink-0 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal: Bracket horizontal simétrico con la Final en el centro -->
+    <main id="bracket-view" class="flex-1 px-gutter-md py-gutter-sm w-full mx-auto flex flex-col">
+
+      <!-- Grilla simétrica de 9 columnas: 8 -> 4 -> 2 -> 1 -> FINAL <- 1 <- 2 <- 4 <- 8 -->
+      <section aria-label="Llaves horizontales del torneo de 32 parejas" class="flex-1 flex flex-col overflow-x-auto">
+        <div id="bracket-grid" class="flex-1 grid grid-cols-9 gap-gutter-xs min-w-[1440px] items-stretch">
+          <!-- Rellenado dinámicamente con las 31 partidas exactas -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Estado de espera cuando publicado === false (SF-10) -->
+    <main id="waiting-view" class="hidden flex-1 px-gutter-lg py-section max-w-2xl w-full mx-auto flex flex-col items-center justify-center text-center gap-gutter-lg">
+      <div class="w-20 h-20 rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          <span data-design-text-token="headline-lg">Torneo en preparación</span>
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+          <span data-design-text-token="body-lg">Las 32 parejas y las llaves de la Ronda 1 se están configurando. La pantalla se actualizará automáticamente en cuanto el administrador publique el torneo.</span>
+        </p>
+      </div>
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-lg">
+        <span data-design-text-token="label-lg">Esperando publicación del administrador</span>
+      </span>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const columns = [
+        {
+          title: 'Ronda 1',
+          subtitle: 'Llave A',
+          side: 'left',
+          shaded: true,
+          matches: [
+            { p1: 'Los Maestros', p2: 'Doble Seis', w: 1 },
+            { p1: 'Café y Ficha', p2: 'Brisa del Norte', w: 2 },
+            { p1: 'La Mula', p2: 'Paso y Gano', w: 1 },
+            { p1: 'Capicúa Club', p2: 'Mesa Cuatro', w: 1 },
+            { p1: 'Sol de Oro', p2: 'Los Compadres', w: 2 },
+            { p1: 'Blanco Doble', p2: 'El Polvorín', w: 1 },
+            { p1: 'Reyes del Paño', p2: 'Cuatro Esquinas', w: 1 },
+            { p1: 'Barrio Alto', p2: 'Cinco y Tres', w: 2 }
+          ]
+        },
+        {
+          title: 'Octavos',
+          subtitle: 'Llave A',
+          side: 'left',
+          shaded: false,
+          matches: [
+            { p1: 'Los Maestros', p2: 'Brisa del Norte', w: 1 },
+            { p1: 'La Mula', p2: 'Capicúa Club', w: 2 },
+            { p1: 'Los Compadres', p2: 'Blanco Doble', w: 1 },
+            { p1: 'Reyes del Paño', p2: 'Cinco y Tres', w: 1 }
+          ]
+        },
+        {
+          title: 'Cuartos',
+          subtitle: 'Llave A',
+          side: 'left',
+          shaded: true,
+          matches: [
+            { p1: 'Los Maestros', p2: 'Capicúa Club', w: 1 },
+            { p1: 'Los Compadres', p2: 'Reyes del Paño', w: 2 }
+          ]
+        },
+        {
+          title: 'Semifinal 1',
+          subtitle: 'Llave A',
+          side: 'left',
+          shaded: false,
+          matches: [
+            { p1: 'Los Maestros', p2: 'Reyes del Paño', w: 1 }
+          ]
+        },
+        {
+          title: 'Gran Final',
+          subtitle: 'Centro',
+          isCenter: true,
+          matches: [
+            { p1: 'Los Maestros', p2: 'Tranca Real', w: 1, isFinal: true }
+          ]
+        },
+        {
+          title: 'Semifinal 2',
+          subtitle: 'Llave B',
+          side: 'right',
+          shaded: false,
+          matches: [
+            { p1: 'Tranca Real', p2: 'Guayacán', w: 1 }
+          ]
+        },
+        {
+          title: 'Cuartos',
+          subtitle: 'Llave B',
+          side: 'right',
+          shaded: true,
+          matches: [
+            { p1: 'Tranca Real', p2: 'San Juan', w: 1 },
+            { p1: 'Guayacán', p2: 'Norte Sur', w: 1 }
+          ]
+        },
+        {
+          title: 'Octavos',
+          subtitle: 'Llave B',
+          side: 'right',
+          shaded: false,
+          matches: [
+            { p1: 'Tranca Real', p2: 'Los Veteranos', w: 1 },
+            { p1: 'Frente a Frente', p2: 'San Juan', w: 2 },
+            { p1: 'Tarde de Club', p2: 'Guayacán', w: 2 },
+            { p1: 'Norte Sur', p2: 'Vieja Guardia', w: 1 }
+          ]
+        },
+        {
+          title: 'Ronda 1',
+          subtitle: 'Llave B',
+          side: 'right',
+          shaded: true,
+          matches: [
+            { p1: 'Tranca Real', p2: 'Sombra Azul', w: 1 },
+            { p1: 'Los Veteranos', p2: 'La Cabaña', w: 1 },
+            { p1: 'Punta Cana', p2: 'Frente a Frente', w: 2 },
+            { p1: 'San Juan', p2: 'Dos Ases', w: 1 },
+            { p1: 'El Caribe', p2: 'Tarde de Club', w: 2 },
+            { p1: 'Guayacán', p2: 'La Peña', w: 1 },
+            { p1: 'Norte Sur', p2: 'Pura Ficha', w: 1 },
+            { p1: 'Mesa Central', p2: 'Vieja Guardia', w: 2 }
+          ]
+        }
+      ];
+
+      function renderMatchCard(m) {
+        const p1Winner = m.w === 1;
+        const p2Winner = m.w === 2;
+        const borderClass = m.isFinal
+          ? 'border-2 border-accent'
+          : 'border border-light-outline-variant dark:border-dark-outline-variant';
+
+        return `
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container ${borderClass} overflow-hidden"
+          >
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-sm ${p1Winner ? 'bg-light-secondary-container/60 dark:bg-dark-secondary-container/60' : ''}">
+                <span data-design-text-token="label-md" class="font-label text-label-md ${p1Winner ? 'text-light-on-surface dark:text-dark-on-surface' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${m.p1}</span>
+                ${p1Winner ? '<span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>' : ''}
+              </div>
+              <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-sm ${p2Winner ? 'bg-light-secondary-container/60 dark:bg-dark-secondary-container/60' : ''}">
+                <span data-design-text-token="label-md" class="font-label text-label-md ${p2Winner ? 'text-light-on-surface dark:text-dark-on-surface' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${m.p2}</span>
+                ${p2Winner ? '<span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>' : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderColumnBody(col) {
+        if (col.isCenter) {
+          const finalCard = renderMatchCard(col.matches[0]);
+          return `
+            <div class="flex-1 flex flex-col justify-evenly gap-gutter-md py-gutter-md">
+              <div class="rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-2 border-accent p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+                <div class="w-11 h-11 rounded-full bg-accent text-on-accent flex items-center justify-center">
+                  <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent">Campeón</span>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary-container dark:text-dark-on-primary-container">Los Maestros</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">Partida Final</span>
+                ${finalCard}
+              </div>
+
+              <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+                <svg class="w-6 h-6 shrink-0 text-light-secondary dark:text-dark-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Subcampeón</span>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Tranca Real</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // Para columnas con 2+ partidas, agrupamos de a 2 con conector explícito hacia la siguiente ronda
+        if (col.matches.length >= 2) {
+          const pairs = [];
+          for (let i = 0; i < col.matches.length; i += 2) {
+            const top = renderMatchCard(col.matches[i]);
+            const bottom = renderMatchCard(col.matches[i + 1]);
+            const connectorSide = col.side === 'left'
+              ? 'border-r-2 border-light-outline-variant dark:border-dark-outline-variant pr-gutter-xs'
+              : 'border-l-2 border-light-outline-variant dark:border-dark-outline-variant pl-gutter-xs';
+
+            pairs.push(`
+              <div class="flex-1 flex flex-col justify-around gap-gutter-sm py-gutter-xs ${connectorSide}">
+                ${top}
+                ${bottom}
+              </div>
+            `);
+          }
+          return `<div class="flex-1 flex flex-col justify-between gap-gutter-md">${pairs.join('')}</div>`;
+        }
+
+        // Semifinales (1 partida centrada verticalmente con conector hacia la Final)
+        const semiConnector = col.side === 'left'
+          ? 'border-r-2 border-light-outline-variant dark:border-dark-outline-variant pr-gutter-xs'
+          : 'border-l-2 border-light-outline-variant dark:border-dark-outline-variant pl-gutter-xs';
+
+        return `
+          <div class="flex-1 flex flex-col justify-center">
+            <div class="py-gutter-xl ${semiConnector}">
+              ${renderMatchCard(col.matches[0])}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBracket() {
+        const grid = document.getElementById('bracket-grid');
+        grid.innerHTML = columns.map((col) => {
+          const colBg = col.isCenter
+            ? 'bg-light-surface-container dark:bg-dark-surface-container-low rounded-md p-gutter-xs border border-accent'
+            : (col.shaded ? 'bg-light-surface-container-low/70 dark:bg-dark-surface-container-low/60 rounded-md p-gutter-xs' : 'p-gutter-xs');
+
+          return `
+            <div class="flex flex-col gap-gutter-sm ${colBg}">
+              <div class="flex items-baseline justify-between px-gutter-xs pb-gutter-xs border-b ${col.isCenter ? 'border-accent' : 'border-light-outline-variant dark:border-dark-outline-variant'}">
+                <h2 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">${col.title}</h2>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${col.subtitle}</span>
+              </div>
+              ${renderColumnBody(col)}
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderBracket();
+
+      // Modo claro / oscuro
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      themeBtn.addEventListener('click', function () {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // Alternar vista publicada / en espera
+      const pubBtn = document.getElementById('toggle-publicado-btn');
+      const pubLabel = document.getElementById('toggle-publicado-label');
+      const bracketView = document.getElementById('bracket-view');
+      const waitingView = document.getElementById('waiting-view');
+      let publicado = true;
+      pubBtn.addEventListener('click', function () {
+        publicado = !publicado;
+        bracketView.classList.toggle('hidden', !publicado);
+        waitingView.classList.toggle('hidden', publicado);
+        pubLabel.textContent = publicado ? 'Vista en espera' : 'Ver bracket';
+      });
+    })();
+  </script>
+
+
+</body></html>
