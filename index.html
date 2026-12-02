@@ -2,6 +2,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Torneo de Dominó</title>
+  <script>
+    try { if (localStorage.getItem('torneo-domino-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (_) {}
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -332,4 +335,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
 
+  <script>
+    (function sincronizarTemaEntrePantallas() {
+      const key = 'torneo-domino-theme';
+      const button = document.getElementById('root-theme-btn');
+      const apply = (value) => document.documentElement.classList.toggle('dark', value === 'dark');
+      try { apply(localStorage.getItem(key)); } catch (_) {}
+      if (button) button.addEventListener('click', () => {
+        const value = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        try { localStorage.setItem(key, value); } catch (_) {}
+      });
+      window.addEventListener('storage', (event) => { if (event.key === key) apply(event.newValue); });
+    })();
+  </script>
 </body></html>
