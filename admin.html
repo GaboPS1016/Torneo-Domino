@@ -448,60 +448,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'torneo-domino-state-v1';
-  const PASSWORD = 'Champu';
-  const defaultPairs = Array.from({ length: 32 }, (_, index) => `Pareja${String(index + 1).padStart(2, '0')}`);
   const roundKeys = ['ronda1', 'octavos', 'cuartos', 'semifinales', 'final'];
   const roundNames = ['Ronda 1', 'Octavos', 'Cuartos', 'Semifinales', 'Final'];
   const rounds = [16, 8, 4, 2, 1];
-  const emptyState = () => ({ schemaVersion: 2, pairs: [...defaultPairs], matches: [], published: false });
-  let state = loadState();
+  let state = null;
+  let remoteUpdatedAt = null;
+  let saveQueue = Promise.resolve();
+  let saving = false;
+  let pollingTimer = null;
   let selectedRound = 'ronda1';
   let activeMatchId = null;
-
-  if (state.pairs.length === 32 && state.matches.length === 0) {
-    state.matches = makeMatches();
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && Array.isArray(saved.pairs) && Array.isArray(saved.matches)) {
-        const restored = { ...saved, schemaVersion: 2 };
-        if (saved.schemaVersion !== 2 && saved.pairs.length === 32 && !saved.matches.some((match) => match.winner)) {
-          const names = new Map(saved.pairs.map((name, index) => [name, defaultPairs[index]]));
-          restored.pairs = [...defaultPairs];
-          restored.matches = saved.matches.map((match) => ({
-            ...match,
-            p1: names.get(match.p1) || match.p1,
-            p2: names.get(match.p2) || match.p2
-          }));
-        } else if (saved.pairs.length === 0 && saved.matches.length === 0) {
-          restored.pairs = [...defaultPairs];
-        }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
-        return restored;
-      }
-    } catch (error) {
-      console.warn('No se pudo leer el torneo guardado.', error);
-    }
-    return emptyState();
+  async function loadRemoteState() {
+    const response = await fetch('/api/torneo', { cache: 'no-store', credentials: 'same-origin' });
+    if (!response.ok) throw new Error(`No se pudo leer el torneo (${response.status}).`);
+    const result = await response.json();
+    remoteUpdatedAt = result.revision;
+    return result.state;
   }
 
   function persist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      window.dispatchEvent(new CustomEvent('torneo-domino-updated', { detail: state }));
+    const snapshot = JSON.parse(JSON.stringify(state));
+    saveQueue = saveQueue.then(async () => {
+      saving = true;
+      const response = await fetch('/api/torneo', {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(snapshot)
+      });
+      if (response.status === 401) throw new Error('La sesión de administrador expiró. Vuelve a iniciar sesión.');
+      if (!response.ok) throw new Error(`No se pudo guardar el torneo (${response.status}).`);
+      const result = await response.json();
+      remoteUpdatedAt = result.revision;
       render();
-    } catch (error) {
-      alert('No se pudo guardar el torneo en este navegador. Exporta una copia de respaldo.');
+    }).catch((error) => {
+      alert(error.message || 'No se pudo guardar el torneo.');
       console.error(error);
+    }).finally(() => { saving = false; });
+    return saveQueue;
+  }
+
+  async function refreshFromServer() {
+    if (saving || !state) return;
+    try {
+      const response = await fetch('/api/torneo', { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) return;
+      const result = await response.json();
+      if (result.revision !== remoteUpdatedAt) {
+        state = result.state;
+        remoteUpdatedAt = result.revision;
+        render();
+      }
+    } catch (error) {
+      console.warn('No se pudo actualizar el estado del torneo.', error);
     }
   }
 
@@ -563,6 +568,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
 
   function render() {
+    if (!state) return;
     renderPairs();
     renderMatches();
     const completed = state.matches.filter((match) => match.winner).length;
@@ -725,38 +731,95 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     $('#admin-theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
     $('#login-form').addEventListener('submit', (event) => {
       event.preventDefault();
-      const input = $('#login-form input[type="password"]');
-      let feedback = $('#login-feedback');
-      if (!feedback) {
-        feedback = document.createElement('p');
-        feedback.id = 'login-feedback';
-        feedback.className = 'text-sm text-light-error';
-        feedback.setAttribute('role', 'alert');
-        event.currentTarget.insertBefore(feedback, event.currentTarget.querySelector('button'));
-      }
-      if (input.value.trim() !== PASSWORD) {
-        feedback.textContent = 'Contraseña incorrecta. Intenta nuevamente.';
-        input.value = '';
-        return;
-      }
-      sessionStorage.setItem('torneo-admin-authenticated', 'true');
-      feedback.textContent = '';
-      $('#admin-login-view').classList.add('hidden');
-      $('#admin-workspace').classList.remove('hidden');
+      authenticateAdmin(event.currentTarget);
     });
     setActiveSection('pairs');
   }
 
-  if (sessionStorage.getItem('torneo-admin-authenticated') === 'true') {
-    $('#admin-login-view').classList.add('hidden');
-    $('#admin-workspace').classList.remove('hidden');
-  } else {
-    $('#admin-workspace').classList.add('hidden');
-    $('#admin-login-view').classList.remove('hidden');
+  async function authenticateAdmin(form) {
+    const input = $('input[type="password"]', form);
+    const feedback = $('#login-feedback');
+    try {
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: input.value.trim() })
+      });
+      if (!response.ok) {
+        if (feedback) {
+          feedback.classList.remove('hidden');
+          const message = feedback.querySelector('span');
+          if (message) message.textContent = response.status === 401 ? 'Contraseña incorrecta.' : 'No se pudo conectar con el servicio del torneo.';
+        }
+        input.value = '';
+        return;
+      }
+      state = await loadRemoteState();
+      await importLocalStateIfFirstUse();
+      $('#admin-login-view').classList.add('hidden');
+      $('#admin-workspace').classList.remove('hidden');
+      if (feedback) feedback.classList.add('hidden');
+      render();
+      startPolling();
+    } catch (error) {
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        const message = feedback.querySelector('span');
+        if (message) message.textContent = 'No se pudo conectar con Cloudflare. Comprueba la configuración.';
+      }
+      console.error(error);
+    }
   }
 
-  bindEvents();
-  render();
+  function startPolling() {
+    if (pollingTimer) return;
+    pollingTimer = window.setInterval(refreshFromServer, 1500);
+  }
+
+  async function importLocalStateIfFirstUse() {
+    if (remoteUpdatedAt !== 1) return;
+    let legacy;
+    try { legacy = JSON.parse(localStorage.getItem('torneo-domino-state-v1') || 'null'); }
+    catch (_) { return; }
+    if (!legacy || !Array.isArray(legacy.pairs) || legacy.pairs.length !== 32) return;
+    if (!confirm('Encontré un torneo guardado en este dispositivo. ¿Quieres copiarlo a la base central de Cloudflare? Hazlo solo desde el dispositivo que tenga los datos que quieres conservar.')) return;
+
+    const previousState = state;
+    state = { ...legacy, schemaVersion: 2, published: Boolean(legacy.published) };
+    if (!Array.isArray(state.matches) || state.matches.length !== 31) state.matches = makeMatches();
+    await persist();
+    if (remoteUpdatedAt > 1) localStorage.removeItem('torneo-domino-state-v1');
+    else state = previousState;
+  }
+
+  async function bootstrap() {
+    bindEvents();
+    try {
+      const response = await fetch('/api/auth', { cache: 'no-store', credentials: 'same-origin' });
+      const result = response.ok ? await response.json() : { authenticated: false };
+      if (!result.authenticated) {
+        $('#admin-workspace').classList.add('hidden');
+        $('#admin-login-view').classList.remove('hidden');
+        return;
+      }
+      state = await loadRemoteState();
+      await importLocalStateIfFirstUse();
+      $('#admin-login-view').classList.add('hidden');
+      $('#admin-workspace').classList.remove('hidden');
+      render();
+      startPolling();
+    } catch (error) {
+      $('#admin-workspace').classList.add('hidden');
+      $('#admin-login-view').classList.remove('hidden');
+      const message = $('#login-feedback span');
+      if (message) message.textContent = 'No se pudo conectar con el servicio central del torneo.';
+      $('#login-feedback')?.classList.remove('hidden');
+      console.error(error);
+    }
+  }
+
+  bootstrap();
 })();
   </script>
 

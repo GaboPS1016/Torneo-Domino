@@ -272,8 +272,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const FORM_PASSWORD = 'Champu';
-
       // Elementos del DOM
       const pwdInput = document.getElementById('admin-password-input');
       const loginForm = document.getElementById('admin-access-form');
@@ -296,7 +294,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Validación de login
       if (loginForm) {
-        loginForm.addEventListener('submit', function (e) {
+        loginForm.addEventListener('submit', async function (e) {
           e.preventDefault();
           const enteredPassword = pwdInput ? pwdInput.value.trim() : '';
 
@@ -309,19 +307,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return;
           }
 
-          if (enteredPassword !== FORM_PASSWORD) {
+          try {
+            const response = await fetch('/api/auth', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password: enteredPassword })
+            });
+            if (!response.ok) {
+              if (feedback) {
+                feedback.classList.remove('hidden');
+                const message = feedback.querySelector('span');
+                if (message) message.textContent = response.status === 401 ? 'Contraseña incorrecta. Intenta nuevamente.' : 'No se pudo conectar con el servicio del torneo.';
+              }
+              if (pwdInput) pwdInput.value = '';
+              return;
+            }
+            if (feedback) feedback.classList.add('hidden');
+            window.location.href = 'admin.html';
+          } catch (error) {
             if (feedback) {
               feedback.classList.remove('hidden');
               const message = feedback.querySelector('span');
-              if (message) message.textContent = 'Contraseña incorrecta. Intenta nuevamente.';
+              if (message) message.textContent = 'No se pudo conectar con Cloudflare. Intenta más tarde.';
             }
-            if (pwdInput) pwdInput.value = '';
-            return;
           }
-
-          if (feedback) feedback.classList.add('hidden');
-          sessionStorage.setItem('torneo-admin-authenticated', 'true');
-          window.location.href = 'admin.html';
         });
       }
 

@@ -22,28 +22,28 @@ SF-10. Publicación. El administrador controla cuándo el torneo se hace visible
 
 SF-11. Visualización pública. /publica renderiza las llaves en modo lectura con nombres de parejas, marcadores y ganadores. No expone ningún control de edición.
 
-SF-12. Sincronización en tiempo real. La pantalla pública se suscribe a los cambios del torneo y se re-renderiza automáticamente sin recargar la página.
+SF-12. Sincronización en tiempo real. La pantalla pública consulta el estado central cada 1,5 segundos y se re-renderiza automáticamente sin recargar la página.
 
 SF-14. Cierre de sesión. El administrador debe poder cerrar sesión manualmente.
 
 Especificaciones técnicas
-ST-01. Arquitectura sin backend propio. Frontend estático + servicio gestionado (Firebase o Supabase) para Auth, base de datos y realtime.
+ST-01. Arquitectura sin servidor propio. Frontend estático en Cloudflare Pages, Pages Functions para la API y Cloudflare D1 para el estado compartido.
 
 ST-02. Modelo de datos. Un único documento raíz torneo que contiene parejas, partidas, estado, campeón y metadatos.
 
-ST-03. Reglas de seguridad. Lectura pública del documento del torneo; escritura restringida al UID del administrador autenticado.
+ST-03. Reglas de seguridad. Lectura pública del torneo; escritura restringida a sesiones de administrador firmadas y validadas por Pages Functions.
 
 ST-04. Tiempo de actualización. Los cambios deben reflejarse en /publica en menos de 2 segundos.
 
 ST-05. Compatibilidad. Navegadores modernos en desktop y móvil.
 
-ST-06. Despliegue. Hosting estático (Firebase Hosting, Vercel o Netlify).
+ST-06. Despliegue. Cloudflare Pages conectado al repositorio de GitHub.
 
-ST-07. Stack propuesto. React + Vite + Tailwind CSS; Firebase Auth + Realtime Database (o Supabase como alternativa).
+ST-07. Stack. HTML estático con Tailwind CSS, Cloudflare Pages Functions y D1.
 
-ST-08. Sin dependencia de localStorage para el estado del torneo: la fuente de verdad es el servicio gestionado.
+ST-08. Sin dependencia de localStorage para el estado del torneo: D1 es la fuente de verdad compartida. localStorage solo guarda preferencias visuales y facilita la importación inicial de datos antiguos.
 
-ST-09. Sin registro público de usuarios. La cuenta de administrador se crea manualmente en la consola del servicio.
+ST-09. Sin registro público de usuarios. La contraseña del administrador se guarda como secreto del proyecto Cloudflare.
 
 Especificaciones no funcionales
 SNF-01. Usabilidad. Registrar un resultado debe tomar menos de 15 segundos.

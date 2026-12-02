@@ -261,18 +261,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 (function () {
   'use strict';
 
-  const KEY = 'torneo-domino-state-v1';
   const grid = document.getElementById('bracket-grid');
   const bracket = document.getElementById('bracket-view');
   const waiting = document.getElementById('waiting-view');
+  let currentState = {};
+  let lastUpdatedAt = null;
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
-
-  function getState() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
-    catch (error) { console.warn('No se pudo leer el torneo guardado.', error); return {}; }
-  }
 
   function matchCard(match, index, compact = false) {
     const winner = match?.winner;
@@ -284,8 +280,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </article>`;
   }
 
-  function render() {
-    const state = getState();
+  function render(state) {
     const matches = Array.isArray(state.matches) ? state.matches : [];
     const published = Boolean(state.published && matches.length === 31);
     bracket.classList.toggle('hidden', !published);
@@ -320,10 +315,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
 
   document.getElementById('theme-toggle-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-  window.addEventListener('storage', (event) => { if (event.key === KEY) render(); });
-  window.addEventListener('torneo-domino-updated', render);
-  window.addEventListener('resize', render);
-  render();
+  async function refreshFromServer() {
+    try {
+      const response = await fetch('/api/torneo', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`El servicio respondió ${response.status}.`);
+      const result = await response.json();
+      if (result.revision !== lastUpdatedAt) {
+        currentState = result.state;
+        lastUpdatedAt = result.revision;
+        render(currentState);
+      }
+    } catch (error) {
+      bracket.classList.add('hidden');
+      waiting.classList.remove('hidden');
+      const message = waiting.querySelector('p');
+      if (message) message.textContent = 'No se pudo conectar con el servicio central del torneo. Intenta actualizar la página más tarde.';
+      console.error(error);
+    }
+  }
+
+  window.addEventListener('resize', () => render(currentState));
+  refreshFromServer();
+  window.setInterval(refreshFromServer, 1500);
 })();
   </script>
 
