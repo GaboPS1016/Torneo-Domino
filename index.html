@@ -315,10 +315,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               body: JSON.stringify({ password: enteredPassword })
             });
             if (!response.ok) {
+              const details = await response.json().catch(() => ({}));
               if (feedback) {
                 feedback.classList.remove('hidden');
                 const message = feedback.querySelector('span');
-                if (message) message.textContent = response.status === 401 ? 'Contraseña incorrecta. Intenta nuevamente.' : 'No se pudo conectar con el servicio del torneo.';
+                if (message) message.textContent = response.status === 401
+                  ? 'Contraseña incorrecta. Intenta nuevamente.'
+                  : details.error === 'auth_not_configured'
+                    ? 'Cloudflare no tiene configurados los secretos ADMIN_PASSWORD y SESSION_SECRET.'
+                    : response.status === 404
+                      ? 'Cloudflare todavía no ha publicado la API del torneo. Revisa que functions/ esté en la raíz y vuelve a desplegar.'
+                      : `La API del torneo respondió ${response.status}. Revisa la configuración de Cloudflare.`;
               }
               if (pwdInput) pwdInput.value = '';
               return;

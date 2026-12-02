@@ -8,7 +8,7 @@ El proyecto ya usa una API de Cloudflare Pages Functions. `admin.html` guarda el
 2. Abre la consola SQL de esa base y ejecuta el contenido de [`migrations/0001_create_tournament_state.sql`](migrations/0001_create_tournament_state.sql).
 3. Abre el proyecto Pages vinculado a este repositorio y ve a **Settings → Bindings → Add → D1 database**. Usa `DB` como nombre de variable y selecciona `torneo-domino`.
 4. En **Settings → Variables and Secrets**, agrega estos secretos al entorno **Production**:
-   - `ADMIN_PASSWORD`: la contraseña que se usará para acceder al panel.
+   - `ADMIN_PASSWORD`: la contraseña que se usará para acceder al panel. Para seguir usando `Champu`, escribe exactamente `Champu` como valor secreto aquí; ya no está escrita dentro del HTML.
    - `SESSION_SECRET`: una clave aleatoria larga para firmar la sesión. Puedes generar una con `node -p "require('node:crypto').randomBytes(32).toString('base64url')"` y pegar el resultado como secreto.
 5. Guarda los cambios y vuelve a desplegar el proyecto. Pages Functions necesita que el directorio `functions/` esté en la raíz del proyecto. El archivo [`_routes.json`](_routes.json) limita las funciones a `/api/*`.
 
