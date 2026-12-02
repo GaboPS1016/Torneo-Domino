@@ -143,18 +143,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .bracket-column { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 3px; padding: 2px; }
     .bracket-column-title { flex: 0 0 auto; margin: 0; text-align: center; font-size: clamp(8px, 0.9vw, 14px); line-height: 1.1; }
     .bracket-column-matches { min-height: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 2px; }
-    .match-card { min-width: 0; overflow: hidden; border: 1px solid #CBD5E1; border-radius: 4px; background: #fff; }
-    .dark .match-card { border-color: #434655; background: #1E1F27; }
-    .match-card-id { margin: 0; padding: 2px 3px 0; color: #64748B; font: 600 clamp(7px, 0.65vw, 10px)/1.1 sans-serif; }
+    .match-card { min-width: 0; overflow: hidden; border: 1px solid rgba(100,116,139,.27); border-radius: 11px; background: linear-gradient(145deg,#fff 0%,#F5F8FF 100%); box-shadow: 0 2px 0 rgba(30,64,175,.12),0 5px 12px rgba(15,23,42,.11); transition: transform .24s ease, box-shadow .24s ease; animation: card-arrive .42s both; animation-delay: calc(var(--card-order,0) * 12ms); }
+    .match-card:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(30,64,175,.14),0 9px 18px rgba(15,23,42,.16); }
+    .dark .match-card { border-color: rgba(183,196,255,.2); background: linear-gradient(145deg,#242838 0%,#191D2A 100%); box-shadow: 0 2px 0 rgba(0,0,0,.32),0 6px 14px rgba(0,0,0,.22); }
+    .match-card-id { margin: 0; padding: 3px 5px 1px; color: #64748B; font: 700 clamp(7px, 0.65vw, 10px)/1.1 sans-serif; letter-spacing: .025em; }
     .dark .match-card-id { color: #C4C5D7; }
-    .match-player { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; padding: 2px 3px; border-top: 1px solid #E5EBF3; color: #0F172A; font: 500 clamp(7px, 0.7vw, 11px)/1.15 sans-serif; }
+    .match-player { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; padding: 3px 5px; border-top: 1px solid #E5EBF3; color: #0F172A; font: 500 clamp(7px, 0.7vw, 11px)/1.15 sans-serif; }
     .dark .match-player { border-color: #434655; color: #E2E1ED; }
     .match-player-name { min-width: 0; overflow-wrap: anywhere; }
-    .match-player.is-winner { background: #E0F2FE; font-weight: 700; }
+    .match-player.is-winner { background: linear-gradient(90deg,#DBEAFE,#E0F2FE); font-weight: 700; }
     .dark .match-player.is-winner { background: #004B73; }
     .compact-card { display: flex; flex-direction: column; justify-content: center; height: 100%; }
     .compact-card .match-card-id { text-align: center; font-size: clamp(7px, 1.8vw, 10px); }
     .compact-card .match-player { font-size: clamp(7px, 1.7vw, 10px); }
+    .final-column { position: relative; border: 1px solid rgba(129,140,248,.26); border-radius: 18px; padding: 7px 5px; background: radial-gradient(ellipse at 50% 0%,rgba(99,102,241,.14),transparent 65%),rgba(30,41,75,.045); }
+    .final-column .bracket-column-title { color: #4338CA; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .dark .final-column { border-color: rgba(165,180,252,.2); background: radial-gradient(ellipse at 50% 0%,rgba(129,140,248,.16),transparent 65%),rgba(15,23,42,.24); }
+    .dark .final-column .bracket-column-title { color: #C7D2FE; }
+    .final-column .match-card { border-color: rgba(99,102,241,.36); box-shadow: 0 3px 0 rgba(79,70,229,.16),0 10px 24px rgba(49,46,129,.15); }
+    @keyframes card-arrive { from { opacity: 0; transform: translateY(7px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .match-card { animation: none; transition: none; } }
     #bracket-grid.is-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 3px; }
     #waiting-view { min-height: 0; flex: 1; overflow: hidden; }
     @media (max-width: 760px), (max-height: 500px) {
@@ -171,19 +179,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .domino-backdrop {
       background-image:
         linear-gradient(180deg, rgba(23, 37, 84, 0.05) 0%, rgba(246, 248, 251, 0) 320px),
-        radial-gradient(rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px);
-      background-size: 100% 100%, 24px 24px;
+        radial-gradient(ellipse at 12% 18%,rgba(96,165,250,.15),transparent 28%),
+        radial-gradient(ellipse at 88% 82%,rgba(251,191,36,.12),transparent 25%),
+        radial-gradient(rgba(15, 23, 42, 0.07) 1.2px, transparent 1.2px);
+      background-size: 100% 100%,100% 100%,26px 26px;
     }
     .dark .domino-backdrop {
       background-image:
         linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(17, 19, 27, 0) 340px),
-        radial-gradient(rgba(183, 196, 255, 0.11) 1.5px, transparent 1.5px);
-      background-size: 100% 100%, 24px 24px;
+        radial-gradient(ellipse at 14% 20%,rgba(96,165,250,.12),transparent 30%),
+        radial-gradient(ellipse at 86% 78%,rgba(129,140,248,.11),transparent 28%),
+        radial-gradient(rgba(183, 196, 255, 0.09) 1.2px, transparent 1.2px);
+      background-size: 100% 100%,100% 100%,26px 26px;
     }
+  </style>
+
+  <style>
+    body { isolation: isolate; }
+    .page-shell { position: relative; z-index: 1; }
+    .domino-floaters { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .domino-floater { --tile-angle: 0deg; --tile-surface: rgba(255,255,255,.92); --tile-edge: rgba(30,64,175,.2); --tile-pip: rgba(30,64,175,.78); position: absolute; width: clamp(30px, 4vw, 56px); height: clamp(54px, 7.3vw, 100px); border: 1px solid var(--tile-edge); border-radius: 12px; background: linear-gradient(180deg,var(--tile-surface) 0 49%,rgba(30,64,175,.18) 49% 51%,var(--tile-surface) 51%); box-shadow: 0 5px 0 rgba(30,64,175,.12), 0 14px 28px rgba(15,23,42,.14); opacity: .1; animation: domino-drift 9s ease-in-out infinite; animation-delay: var(--float-delay, 0s); transform: rotate(var(--tile-angle)); }
+    .domino-floater::before, .domino-floater::after { content: ''; position: absolute; left: 22%; width: 56%; height: 24%; background: radial-gradient(circle at 15% 15%,var(--tile-pip) 0 2px,transparent 2.8px),radial-gradient(circle at 50% 50%,var(--tile-pip) 0 2px,transparent 2.8px),radial-gradient(circle at 85% 85%,var(--tile-pip) 0 2px,transparent 2.8px); }
+    .domino-floater::before { top: 13%; }
+    .domino-floater::after { bottom: 13%; transform: rotate(180deg); }
+    .dark .domino-floater { --tile-surface: rgba(30,38,64,.9); --tile-edge: rgba(183,196,255,.22); --tile-pip: rgba(183,196,255,.8); box-shadow: 0 5px 0 rgba(0,0,0,.24),0 14px 28px rgba(0,0,0,.28); }
+    .public-floating .domino-floater { opacity: .16; }
+    .subtle-floating .domino-floater { opacity: .085; }
+    .domino-floater:nth-child(1) { left: 3%; top: 20%; --tile-angle: -13deg; --float-delay: -2s; }
+    .domino-floater:nth-child(2) { left: 12%; bottom: 8%; --tile-angle: 9deg; --float-delay: -5s; }
+    .domino-floater:nth-child(3) { right: 4%; top: 18%; --tile-angle: 14deg; --float-delay: -3s; }
+    .domino-floater:nth-child(4) { right: 13%; bottom: 10%; --tile-angle: -8deg; --float-delay: -6s; }
+    .domino-floater:nth-child(5) { left: 28%; top: 5%; --tile-angle: 7deg; --float-delay: -4s; }
+    .domino-floater:nth-child(6) { right: 30%; bottom: 4%; --tile-angle: -12deg; --float-delay: -1s; }
+    .domino-floater:nth-child(7) { left: 43%; top: 22%; --tile-angle: 11deg; --float-delay: -7s; }
+    .domino-floater:nth-child(8) { right: 43%; bottom: 22%; --tile-angle: -5deg; --float-delay: -3.5s; }
+    .domino-floater:nth-child(9) { right: 27%; top: 42%; --tile-angle: 5deg; --float-delay: -5.5s; }
+    .domino-floater:nth-child(n+5) { width: clamp(24px, 3vw, 42px); height: clamp(44px, 5.5vw, 76px); }
+    @keyframes domino-drift { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: 3deg; } }
+    @media (prefers-reduced-motion: reduce) { .domino-floater { animation: none; } }
   </style>
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter ease-surface-enter">
-  <div class="public-app-shell domino-backdrop">
+  <div class="domino-floaters public-floating" aria-hidden="true"><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span><span class="domino-floater"></span></div>
+
+  <div class="page-shell public-app-shell domino-backdrop">
 
     <!-- Barra superior de transmisión pública (sin barras laterales, solo lectura) -->
     <header class="public-header sticky top-0 z-20 bg-light-primary-container dark:bg-dark-surface-container-high text-light-on-primary-container dark:text-dark-on-surface border-b-4 border-accent px-gutter-lg py-gutter-md">
@@ -274,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const winner = match?.winner;
     const roundLabel = ({ ronda1: 'R1', octavos: 'OCT', cuartos: 'CUA', semifinales: 'SEM', final: 'FIN' })[match?.round] || '';
     const player = (name, score) => `<div class="match-player ${name && name === winner ? 'is-winner' : ''}"><span class="match-player-name">${esc(name || 'Por definir')}</span><span>${score ?? ''}</span></div>`;
-    return `<article class="match-card ${compact ? 'compact-card' : ''}">
+    return `<article class="match-card ${compact ? 'compact-card' : ''}" style="--card-order:${index}">
       <p class="match-card-id">${compact ? `${roundLabel} · ` : ''}${esc(match?.id || `Partida ${index + 1}`)}</p>
       ${player(match?.p1, match?.score1)}${player(match?.p2, match?.score2)}
     </article>`;
@@ -307,7 +346,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { title: 'Octavos', ids: ['P-21', 'P-22', 'P-23', 'P-24'] },
       { title: 'Ronda 1', ids: Array.from({ length: 8 }, (_, i) => `P-${String(i + 9).padStart(2, '0')}`) }
     ];
-    grid.innerHTML = columns.map((column) => `<section class="bracket-column ${column.center ? 'rounded border-2 border-accent bg-light-surface-container dark:bg-dark-surface-container-low' : ''}">
+    grid.innerHTML = columns.map((column) => `<section class="bracket-column ${column.center ? 'final-column' : ''}">
       <h2 class="bracket-column-title text-light-on-surface dark:text-dark-on-surface">${column.title}</h2>
       <div class="bracket-column-matches">${column.ids.map((id, index) => matchCard(byId.get(id), index)).join('')}</div>
       ${column.center && byId.get('P-31')?.winner ? `<p class="text-center font-bold text-accent">Campeón: ${esc(byId.get('P-31').winner)}</p>` : ''}
