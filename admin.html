@@ -1,0 +1,761 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración — Torneo de Dominó</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C69214',
+        'on-accent': '#1A1B23',
+        'success': '#1B5E3A',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#1E40AF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#172554',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0369A1',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#0C4A6E',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F8FB',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F6F8FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF2F7',
+        'light-surface-container': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EE',
+        'light-surface-container-highest': '#D2DCE8',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    .domino-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(23, 37, 84, 0.05) 0%, rgba(246, 248, 251, 0) 320px),
+        radial-gradient(rgba(15, 23, 42, 0.08) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 24px 24px;
+    }
+    .dark .domino-backdrop {
+      background-image:
+        linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(17, 19, 27, 0) 340px),
+        radial-gradient(rgba(183, 196, 255, 0.11) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-surface-enter ease-surface-enter">
+
+  <!-- Vista autenticada de administración (/admin) -->
+  <div id="admin-workspace" class="min-h-[1024px] flex flex-col domino-backdrop" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Encabezado principal -->
+    <header class="sticky top-0 z-20 bg-light-primary-container dark:bg-dark-surface-container-high text-light-on-primary-container dark:text-dark-on-surface border-b-4 border-accent px-gutter-lg py-gutter-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-accent text-on-accent flex items-center justify-center">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-md text-light-on-primary-container dark:text-dark-on-surface">
+                <span data-design-text-token="headline-md">Panel de Administración</span>
+              </h1>
+              <span id="publish-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+                <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+                <span id="publish-status-text" data-design-text-token="label-md">Publicado</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-primary-container dark:text-dark-on-surface-variant">
+              <span data-design-text-token="body-md">Torneo de Dominó</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Botón Publicar / Ocultar torneo (SF-10) -->
+          <button id="toggle-publish-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            <span id="toggle-publish-label" data-design-text-token="label-lg">Ocultar torneo</span>
+          </button>
+
+          <!-- Tema claro/oscuro -->
+          <button id="admin-theme-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cambiar modo claro u oscuro" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">
+            <svg class="w-5 h-5 shrink-0 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <svg class="w-5 h-5 shrink-0 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </button>
+
+          <a href="index.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">Inicio</a>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Resumen rápido de estado del torneo -->
+      <section aria-label="Resumen del torneo" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Parejas inscritas</span>
+            <span id="pair-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">32 / 32</span>
+          </div>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><path d="M6 10h2v4H6"></path><path d="M16 10h2v4h-2"></path></svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Partidas completadas</span>
+            <span id="completed-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-primary dark:text-dark-primary">0 / 31</span>
+          </div>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ronda activa</span>
+            <span id="active-round" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Ronda 1</span>
+          </div>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-success text-on-success flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path><path d="m9 15 2 2 4-4"></path></svg>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sincronización</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-success dark:text-dark-primary">Guardado en este navegador</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación por pestañas del panel -->
+      <nav aria-label="Secciones de administración" class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+        <button id="tab-matches-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Partidas por ronda (31)</span>
+        </button>
+        <button id="tab-pairs-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">32 Parejas y llaves</span>
+        </button>
+      </nav>
+
+      <!-- SECCIÓN 1: Partidas agrupadas por ronda (SF-06, SF-07, SF-08) -->
+      <section id="panel-matches" class="flex flex-col gap-gutter-lg">
+        <!-- Filtro rápido por ronda -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filtrar por ronda">
+            <button type="button" data-round="cuartos" class="round-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">Cuartos (4)</button>
+            <button type="button" data-round="semifinales" class="round-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Semifinales (2)</button>
+            <button type="button" data-round="final" class="round-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Final (1)</button>
+            <button type="button" data-round="ronda1" class="round-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Ronda 1 (16)</button>
+            <button type="button" data-round="octavos" class="round-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">Octavos (8)</button>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="body-md">El ganador avanza automáticamente al siguiente slot al confirmar.</span>
+          </p>
+        </div>
+
+        <!-- Lista de partidas de la ronda seleccionada -->
+        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Partida completada con opción de revertir (SF-08) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-secondary-container/50 dark:bg-dark-secondary-container/50">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Los Maestros</span>
+                <svg class="w-5 h-5 shrink-0 text-success dark:text-dark-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Capicúa Club</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Avanza a Semifinal 1</span>
+              <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Revertir partida</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Partida lista para registrar resultado (<15s) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Los Compadres</span>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Reyes del Paño</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Avanza a Semifinal 1</span>
+              <button id="open-score-modal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Registrar resultado</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Partida lista #3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Tranca Real</span>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">San Juan</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Avanza a Semifinal 2</span>
+              <button type="button" class="open-score-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                <span data-design-text-token="label-lg">Registrar resultado</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Partida con validación SF-07 (falta una pareja) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Guayacán</span>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Por definir</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Requiere ambas parejas</span>
+              <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg cursor-not-allowed">
+                <span data-design-text-token="label-lg">Registrar resultado</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: Alta de 32 parejas y generación de llaves (SF-03, SF-05) -->
+      <section id="panel-pairs" class="hidden flex flex-col gap-gutter-lg">
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs flex-1 min-w-[260px]">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nueva pareja (máximo 32)</span>
+            <input id="new-pair-input" type="text" maxlength="40" placeholder="Ej. Los Maestros" class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary">
+          </label>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="add-pair-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+              <span data-design-text-token="label-lg">Agregar pareja</span>
+            </button>
+            <button id="generate-bracket-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="5" rx="1"></rect><rect x="15" y="3" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M9 5.5h6"></path><path d="M12 5.5v13h3"></path></svg>
+              <span data-design-text-token="label-lg">Generar 31 partidas</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="pairs-list" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+          <!-- Rellenado dinámicamente con las 32 parejas -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal rápido para registrar resultado (<15 segundos, SF-06) -->
+  <div id="score-modal" class="hidden fixed inset-0 z-30 bg-dark-background/70 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="score-modal-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 id="score-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Registrar resultado · P-26</h2>
+        <button id="close-score-modal-btn" type="button" aria-label="Cerrar diálogo" class="w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </header>
+
+      <form id="score-form" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Los Compadres</span>
+            <input type="number" min="0" max="300" value="180" class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Reyes del Paño</span>
+            <input type="number" min="0" max="300" value="200" class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">
+          </label>
+        </div>
+
+        <fieldset class="flex flex-col gap-gutter-xs">
+          <legend data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-gutter-xs">Pareja ganadora (avanza a P-29)</legend>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+              <input type="radio" name="winner" value="1" class="text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Los Compadres</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-primary dark:border-dark-primary bg-light-secondary-container/30 dark:bg-dark-secondary-container/30 cursor-pointer">
+              <input type="radio" name="winner" value="2" checked class="text-light-primary dark:text-dark-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Reyes del Paño</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="cancel-score-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+          <button type="submit" class="px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Confirmar resultado</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pantalla de Login protegido (/admin sin sesión activa, SF-02) -->
+  <div id="admin-login-view" class="hidden min-h-[1024px] flex items-center justify-center p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          <span data-design-text-token="headline-lg">Acceso de administrador</span>
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="body-md">Ingresa la contraseña de la cuenta configurada en el servicio para gestionar el torneo.</span>
+        </p>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Contraseña</span>
+          <div class="relative flex items-center">
+            <svg class="w-5 h-5 shrink-0 absolute left-gutter-md text-light-outline dark:text-dark-outline pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <input type="password" autocomplete="current-password" required class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant pl-section pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          </div>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Iniciar sesión</span>
+        </button>
+      </form>
+      <a href="index.html" class="text-center text-light-primary dark:text-dark-primary underline">Volver al inicio</a>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'torneo-domino-state-v1';
+  const PASSWORD = 'Champu';
+  const defaultPairs = Array.from({ length: 32 }, (_, index) => `Pareja${String(index + 1).padStart(2, '0')}`);
+  const roundKeys = ['ronda1', 'octavos', 'cuartos', 'semifinales', 'final'];
+  const roundNames = ['Ronda 1', 'Octavos', 'Cuartos', 'Semifinales', 'Final'];
+  const rounds = [16, 8, 4, 2, 1];
+  const emptyState = () => ({ schemaVersion: 2, pairs: [...defaultPairs], matches: [], published: false });
+  let state = loadState();
+  let selectedRound = 'ronda1';
+  let activeMatchId = null;
+
+  if (state.pairs.length === 32 && state.matches.length === 0) {
+    state.matches = makeMatches();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.pairs) && Array.isArray(saved.matches)) {
+        const restored = { ...saved, schemaVersion: 2 };
+        if (saved.schemaVersion !== 2 && saved.pairs.length === 32 && !saved.matches.some((match) => match.winner)) {
+          const names = new Map(saved.pairs.map((name, index) => [name, defaultPairs[index]]));
+          restored.pairs = [...defaultPairs];
+          restored.matches = saved.matches.map((match) => ({
+            ...match,
+            p1: names.get(match.p1) || match.p1,
+            p2: names.get(match.p2) || match.p2
+          }));
+        } else if (saved.pairs.length === 0 && saved.matches.length === 0) {
+          restored.pairs = [...defaultPairs];
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(restored));
+        return restored;
+      }
+    } catch (error) {
+      console.warn('No se pudo leer el torneo guardado.', error);
+    }
+    return emptyState();
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.dispatchEvent(new CustomEvent('torneo-domino-updated', { detail: state }));
+      render();
+    } catch (error) {
+      alert('No se pudo guardar el torneo en este navegador. Exporta una copia de respaldo.');
+      console.error(error);
+    }
+  }
+
+  function makeMatches() {
+    let id = 1;
+    return rounds.flatMap((count, roundIndex) => Array.from({ length: count }, (_, slot) => ({
+      id: `P-${String(id++).padStart(2, '0')}`,
+      round: roundKeys[roundIndex],
+      slot,
+      p1: roundIndex === 0 ? state.pairs[slot * 2] : null,
+      p2: roundIndex === 0 ? state.pairs[slot * 2 + 1] : null,
+      score1: null,
+      score2: null,
+      winner: null
+    })));
+  }
+
+  function getNext(match) {
+    const roundIndex = roundKeys.indexOf(match.round);
+    if (roundIndex < 0 || roundIndex >= roundKeys.length - 1) return null;
+    const nextRound = state.matches.filter((item) => item.round === roundKeys[roundIndex + 1]);
+    return { match: nextRound[Math.floor(match.slot / 2)], side: match.slot % 2 === 0 ? 'p1' : 'p2' };
+  }
+
+  function assignWinner(match) {
+    const next = getNext(match);
+    if (next) next.match[next.side] = match.winner;
+  }
+
+  function renderPairs() {
+    const list = $('#pairs-list');
+    list.innerHTML = state.pairs.map((name, index) => `
+      <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${String(index + 1).padStart(2, '0')}</span>
+        <span class="flex-1 font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">${escapeHtml(name)}</span>
+        <button type="button" class="edit-pair-btn text-light-primary dark:text-dark-primary" data-index="${index}" aria-label="Cambiar nombre de ${escapeHtml(name)}">Editar</button>
+        <button type="button" class="remove-pair-btn text-light-error dark:text-dark-error" data-index="${index}" aria-label="Eliminar ${escapeHtml(name)}">×</button>
+      </div>`).join('') || '<p class="col-span-full text-light-on-surface-variant dark:text-dark-on-surface-variant">Agrega las 32 parejas para generar las llaves.</p>';
+    const generate = $('#generate-bracket-btn');
+    generate.disabled = state.pairs.length !== 32;
+    generate.classList.toggle('opacity-50', generate.disabled);
+    generate.title = generate.disabled ? `Faltan ${32 - state.pairs.length} parejas` : '';
+  }
+
+  function renderMatches() {
+    const list = state.matches.filter((match) => match.round === selectedRound);
+    $('#matches-grid').innerHTML = list.map((match) => {
+      const ready = Boolean(match.p1 && match.p2);
+      const next = getNext(match);
+      const winnerName = match.winner ? `Ganó: ${match.winner}` : (match.round === 'final' ? 'Define al campeón' : (next ? `Avanza a ${next.match.id}` : 'Primera ronda'));
+      const row = (name, score, side) => `<div class="flex items-center justify-between gap-2 px-gutter-sm py-gutter-sm rounded ${match.winner === name ? 'bg-light-secondary-container dark:bg-dark-secondary-container' : 'bg-light-surface-container-low dark:bg-dark-surface-container-high'}"><span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">${escapeHtml(name || 'Por definir')}</span><span class="font-mono text-mono-md">${score ?? '—'}</span>${match.winner === name ? '<span aria-label="Ganador">✓</span>' : ''}</div>`;
+      return `<article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex justify-between"><strong>${roundNames[roundKeys.indexOf(match.round)]} · ${match.id}</strong><span>${match.winner ? 'Jugado' : ready ? 'Listo' : 'Pendiente'}</span></header>
+        <div class="flex flex-col gap-2">${row(match.p1, match.score1)}${row(match.p2, match.score2)}</div>
+        <footer class="flex items-center justify-between gap-2 border-t pt-2"><span class="text-sm">${escapeHtml(winnerName)}</span>
+          ${match.winner ? `<button type="button" class="revert-match-btn px-3 py-1 rounded bg-light-error-container dark:bg-dark-error-container" data-match-id="${match.id}">Revertir</button>` : `<button type="button" class="open-score-btn px-3 py-1 rounded bg-light-primary dark:bg-dark-primary text-white" data-match-id="${match.id}" ${ready ? '' : 'disabled'}>${ready ? 'Registrar resultado' : 'Faltan parejas'}</button>`}
+        </footer></article>`;
+    }).join('') || '<p>No hay partidas. Inscribe 32 parejas y genera las llaves.</p>';
+  }
+
+  function render() {
+    renderPairs();
+    renderMatches();
+    const completed = state.matches.filter((match) => match.winner).length;
+    $('#pair-count').textContent = `${state.pairs.length} / 32`;
+    $('#completed-count').textContent = `${completed} / 31`;
+    const activeMatch = state.matches.find((match) => !match.winner);
+    const activeRoundIndex = activeMatch ? roundKeys.indexOf(activeMatch.round) : -1;
+    $('#active-round').textContent = activeRoundIndex < 0 ? 'Torneo finalizado' : roundNames[activeRoundIndex];
+    const pubText = $('#publish-status-text');
+    const pubBadge = $('#publish-status-badge');
+    if (pubText) pubText.textContent = state.published ? 'Publicado' : 'Sin publicar';
+    if (pubBadge) pubBadge.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${state.published ? 'bg-success text-on-success' : 'bg-warning text-on-warning'} font-label text-label-md`;
+    const pubLabel = $('#toggle-publish-label');
+    if (pubLabel) pubLabel.textContent = state.published ? 'Ocultar torneo' : 'Publicar torneo';
+    document.querySelectorAll('.round-filter-btn').forEach((button) => {
+      const active = button.dataset.round === selectedRound;
+      button.className = `round-filter-btn px-gutter-md py-gutter-xs rounded-full ${active ? 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container' : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant'} font-label text-label-md`;
+      const roundIndex = roundKeys.indexOf(button.dataset.round);
+      if (roundIndex >= 0) button.textContent = `${roundNames[roundIndex]} (${rounds[roundIndex]})`;
+    });
+  }
+
+  function showScore(matchId) {
+    const match = state.matches.find((item) => item.id === matchId);
+    if (!match || !match.p1 || !match.p2) return;
+    activeMatchId = match.id;
+    $('#score-modal-title').textContent = `Registrar resultado · ${match.id}`;
+    const form = $('#score-form');
+    form.innerHTML = `<div class="grid grid-cols-2 gap-4">
+      <label class="flex flex-col gap-2"><span>${escapeHtml(match.p1)}</span><input name="score1" type="number" min="0" max="300" required class="w-full rounded border p-2 text-black"></label>
+      <label class="flex flex-col gap-2"><span>${escapeHtml(match.p2)}</span><input name="score2" type="number" min="0" max="300" required class="w-full rounded border p-2 text-black"></label>
+      </div><fieldset><legend class="mb-2">Pareja ganadora</legend><label class="mr-4"><input type="radio" name="winner" value="1" required> ${escapeHtml(match.p1)}</label><label><input type="radio" name="winner" value="2" required> ${escapeHtml(match.p2)}</label></fieldset>
+      <footer class="flex justify-end gap-2 border-t pt-3"><button id="cancel-score-btn" type="button" class="px-4 py-2 rounded border">Cancelar</button><button type="submit" class="px-4 py-2 rounded bg-light-primary text-white">Confirmar resultado</button></footer>`;
+    $('#score-modal').classList.remove('hidden');
+    $('#cancel-score-btn').addEventListener('click', closeScore);
+  }
+
+  function closeScore() {
+    $('#score-modal').classList.add('hidden');
+    activeMatchId = null;
+  }
+
+  function revertMatch(match) {
+    const roundIndex = roundKeys.indexOf(match.round);
+    for (let index = roundIndex + 1; index < roundKeys.length; index += 1) {
+      const affected = state.matches.filter((item) => item.round === roundKeys[index]);
+      affected.forEach((item) => {
+        item.winner = null;
+        item.score1 = null;
+        item.score2 = null;
+      });
+      const previous = state.matches.filter((item) => item.round === roundKeys[index - 1]);
+      previous.forEach((item) => {
+        const next = getNext(item);
+        if (next) next.match[next.side] = item.winner || null;
+      });
+    }
+    match.winner = null;
+    match.score1 = null;
+    match.score2 = null;
+    assignWinner({ ...match, winner: null });
+    persist();
+  }
+
+  function bindEvents() {
+    function setActiveSection(section) {
+      const matchesActive = section === 'matches';
+      $('#panel-matches').classList.toggle('hidden', !matchesActive);
+      $('#panel-pairs').classList.toggle('hidden', matchesActive);
+      $('#tab-matches-btn').className = `px-gutter-md py-gutter-sm rounded transition-colors duration-200 ${matchesActive ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant'} font-label text-label-lg`;
+      $('#tab-pairs-btn').className = `px-gutter-md py-gutter-sm rounded transition-colors duration-200 ${!matchesActive ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary' : 'bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant'} font-label text-label-lg`;
+    }
+    $('#tab-matches-btn').addEventListener('click', () => setActiveSection('matches'));
+    $('#tab-pairs-btn').addEventListener('click', () => setActiveSection('pairs'));
+    document.querySelectorAll('.round-filter-btn').forEach((button) => button.addEventListener('click', () => {
+      selectedRound = button.dataset.round;
+      render();
+    }));
+    $('#add-pair-btn').addEventListener('click', () => {
+      const input = $('#new-pair-input');
+      const name = input.value.trim();
+      if (!name) return input.focus();
+      if (state.pairs.length >= 32) return alert('El torneo admite un máximo de 32 parejas.');
+      if (state.pairs.some((pair) => pair.toLocaleLowerCase() === name.toLocaleLowerCase())) return alert('Ese nombre ya está inscrito. Usa un nombre único.');
+      if (state.matches.length) return alert('No se pueden cambiar las parejas después de generar las llaves.');
+      state.pairs.push(name);
+      input.value = '';
+      persist();
+    });
+    $('#new-pair-input').addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); $('#add-pair-btn').click(); } });
+    $('#pairs-list').addEventListener('click', (event) => {
+      const edit = event.target.closest('.edit-pair-btn');
+      const remove = event.target.closest('.remove-pair-btn');
+      if (edit) {
+        const index = Number(edit.dataset.index);
+        const updated = prompt('Nuevo nombre para la pareja:', state.pairs[index]);
+        if (updated === null) return;
+        const name = updated.trim();
+        if (!name || state.pairs.some((pair, i) => i !== index && pair.toLocaleLowerCase() === name.toLocaleLowerCase())) return alert('Escribe un nombre único y no vacío.');
+        const oldName = state.pairs[index];
+        state.pairs[index] = name;
+        state.matches.forEach((match) => {
+          if (match.p1 === oldName) match.p1 = name;
+          if (match.p2 === oldName) match.p2 = name;
+          if (match.winner === oldName) match.winner = name;
+        });
+        persist();
+      }
+      if (remove) {
+        if (state.matches.length) return alert('Para cambiar las parejas, primero reinicia las llaves.');
+        state.pairs.splice(Number(remove.dataset.index), 1);
+        persist();
+      }
+    });
+    $('#generate-bracket-btn').addEventListener('click', () => {
+      if (state.pairs.length !== 32) return alert('Debes inscribir exactamente 32 parejas.');
+      if (state.matches.length && !confirm('Esto reemplazará las llaves y resultados actuales. ¿Continuar?')) return;
+      state.matches = makeMatches();
+      selectedRound = 'ronda1';
+      persist();
+      $('#tab-matches-btn').click();
+    });
+    $('#matches-grid').addEventListener('click', (event) => {
+      const open = event.target.closest('.open-score-btn');
+      const revert = event.target.closest('.revert-match-btn');
+      if (open) showScore(open.dataset.matchId);
+      if (revert) {
+        const match = state.matches.find((item) => item.id === revert.dataset.matchId);
+        if (match && confirm(`¿Revertir ${match.id} y borrar los resultados de las rondas posteriores?`)) revertMatch(match);
+      }
+    });
+    $('#open-score-modal-btn').addEventListener('click', () => {
+      const match = state.matches.find((item) => item.id === 'P-26');
+      if (match?.p1 && match?.p2) showScore(match.id);
+      else { selectedRound = 'cuartos'; render(); alert('Selecciona una partida lista en la lista de Cuartos.'); }
+    });
+    $('#close-score-modal-btn').addEventListener('click', closeScore);
+    $('#cancel-score-btn')?.addEventListener('click', closeScore);
+    $('#score-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const match = state.matches.find((item) => item.id === activeMatchId);
+      if (!match) return closeScore();
+      const form = new FormData(event.currentTarget);
+      const score1 = Number(form.get('score1'));
+      const score2 = Number(form.get('score2'));
+      const winnerSide = Number(form.get('winner'));
+      if (!Number.isInteger(score1) || !Number.isInteger(score2) || score1 === score2 || winnerSide === 1 && score1 < score2 || winnerSide === 2 && score2 < score1) return alert('El marcador debe ser distinto y coincidir con la pareja ganadora.');
+      match.score1 = score1;
+      match.score2 = score2;
+      match.winner = winnerSide === 1 ? match.p1 : match.p2;
+      assignWinner(match);
+      closeScore();
+      persist();
+    });
+    $('#toggle-publish-btn').addEventListener('click', () => {
+      if (!state.published && !state.matches.length) return alert('Genera las llaves antes de publicar el torneo.');
+      state.published = !state.published;
+      persist();
+    });
+    $('#admin-theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    $('#login-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = $('#login-form input[type="password"]');
+      let feedback = $('#login-feedback');
+      if (!feedback) {
+        feedback = document.createElement('p');
+        feedback.id = 'login-feedback';
+        feedback.className = 'text-sm text-light-error';
+        feedback.setAttribute('role', 'alert');
+        event.currentTarget.insertBefore(feedback, event.currentTarget.querySelector('button'));
+      }
+      if (input.value.trim() !== PASSWORD) {
+        feedback.textContent = 'Contraseña incorrecta. Intenta nuevamente.';
+        input.value = '';
+        return;
+      }
+      sessionStorage.setItem('torneo-admin-authenticated', 'true');
+      feedback.textContent = '';
+      $('#admin-login-view').classList.add('hidden');
+      $('#admin-workspace').classList.remove('hidden');
+    });
+    setActiveSection('pairs');
+  }
+
+  if (sessionStorage.getItem('torneo-admin-authenticated') === 'true') {
+    $('#admin-login-view').classList.add('hidden');
+    $('#admin-workspace').classList.remove('hidden');
+  } else {
+    $('#admin-workspace').classList.add('hidden');
+    $('#admin-login-view').classList.remove('hidden');
+  }
+
+  bindEvents();
+  render();
+})();
+  </script>
+
+
+</body></html>
