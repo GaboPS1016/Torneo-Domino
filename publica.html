@@ -138,10 +138,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html, body { width: 100%; height: 100%; overflow: hidden; }
     body { margin: 0; }
     .public-app-shell { width: 100%; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-    .public-header { position: relative; flex: 0 0 auto; }
+    .public-header { position: relative; flex: 0 0 auto; color: #FFF8F2 !important; background: linear-gradient(110deg,#751B2B,#A1283C 48%,#751B2B) !important; border-bottom-color: rgba(255,232,212,.74) !important; }
+    .dark .public-header { color: #FFF1E7 !important; background: linear-gradient(110deg,#32111B,#581D2B 48%,#32111B) !important; border-bottom-color: rgba(235,177,154,.5) !important; }
     #bracket-view { min-height: 0; overflow: hidden; padding: 4px; }
     #bracket-view > section { min-height: 0; overflow: hidden; }
-    #bracket-grid { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
+    #bracket-grid { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) minmax(0,3fr) repeat(4,minmax(0,1fr)); gap: 3px; }
     .bracket-column { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 3px; padding: 2px; }
     .bracket-column-title { flex: 0 0 auto; margin: 0; text-align: center; font-size: clamp(8px, 0.9vw, 14px); line-height: 1.1; }
     .bracket-column-matches { min-height: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 2px; }
@@ -158,22 +159,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .compact-card { display: flex; flex-direction: column; justify-content: center; height: 100%; }
     .compact-card .match-card-id { text-align: center; font-size: clamp(7px, 1.8vw, 10px); }
     .compact-card .match-player { font-size: clamp(7px, 1.7vw, 10px); }
-    .final-column { position: relative; border: 1px solid rgba(129,140,248,.26); border-radius: 18px; padding: 7px 5px; background: radial-gradient(ellipse at 50% 0%,rgba(99,102,241,.14),transparent 65%),rgba(30,41,75,.045); }
-    .final-column .bracket-column-title { color: #4338CA; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-    .dark .final-column { border-color: rgba(165,180,252,.2); background: radial-gradient(ellipse at 50% 0%,rgba(129,140,248,.16),transparent 65%),rgba(15,23,42,.24); }
-    .dark .final-column .bracket-column-title { color: #C7D2FE; }
-    .final-column .match-card { border-color: rgba(99,102,241,.36); box-shadow: 0 3px 0 rgba(79,70,229,.16),0 10px 24px rgba(49,46,129,.15); }
+    .final-column { position: relative; border: 1px solid rgba(255,225,199,.34); border-radius: 18px; padding: 7px 8px; background: radial-gradient(ellipse at 50% 0%,rgba(255,232,206,.23),transparent 65%),rgba(77,10,26,.1); }
+    .final-column .bracket-column-title { color: #FFF1E7; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(55,4,19,.4); }
+    .dark .final-column { border-color: rgba(255,205,186,.25); background: radial-gradient(ellipse at 50% 0%,rgba(190,72,80,.2),transparent 65%),rgba(24,7,17,.24); }
+    .dark .final-column .bracket-column-title { color: #FFE1D5; }
+    .final-column .bracket-column-matches { align-items: center; }
+    .final-column .match-card { width: min(100%,260px); border-color: rgba(255,230,212,.5); box-shadow: 0 3px 0 rgba(79,17,35,.2),0 10px 24px rgba(49,8,20,.2); }
     .final-art { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; width: 100%; pointer-events: none; }
-    .final-stars img { display: block; width: clamp(42px,6.2vw,86px); max-height: min(13vh,100px); object-fit: contain; filter: drop-shadow(0 2px 6px rgba(67,56,202,.22)); }
+    .final-brand { display: grid; grid-template-columns: minmax(0,1fr) clamp(56px,8vw,104px) minmax(0,1fr); align-items: center; gap: clamp(3px,.5vw,8px); width: 100%; flex: 0 0 auto; margin: 3px 0; color: #FFF8F2; text-align: center; text-shadow: 0 2px 7px rgba(49,4,15,.36); }
+    .final-brand-copy { min-width: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(7px,.78vw,11px); font-weight: 600; line-height: 1.18; }
+    .final-brand-left { text-align: right; }
+    .final-brand-right { text-align: left; }
+    .final-brand-right strong { display: block; font-size: clamp(19px,2.2vw,31px); line-height: .95; }
+    .final-brand img { display: block; width: 100%; max-height: min(13vh,100px); object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(65,13,26,.35)); }
     .final-flags img { display: block; width: clamp(42px,6.4vw,92px); max-height: min(8vh,64px); object-fit: contain; filter: drop-shadow(0 3px 5px rgba(15,23,42,.2)); }
-    .dark .final-stars img { filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(129,140,248,.36)); }
+    .dark .final-brand img { filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(65,13,26,.4)); }
     .compact-final-cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-    .compact-final-stars,.compact-final-flags { position: absolute; left: 50%; z-index: 1; display: block; height: auto; object-fit: contain; transform: translateX(-50%); pointer-events: none; }
-    .compact-final-stars { top: 0; width: clamp(9px,2.4vh,24px); }
+    .compact-final-flags { position: absolute; left: 50%; z-index: 1; display: block; height: auto; object-fit: contain; transform: translateX(-50%); pointer-events: none; }
+    .compact-final-brand { position: absolute; top: 0; left: 1px; right: 1px; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) clamp(10px,4vw,22px) minmax(0,1fr); align-items: center; gap: 1px; color: #FFF8F2; text-align: center; text-shadow: 0 1px 3px rgba(49,4,15,.55); pointer-events: none; }
+    .compact-final-brand img { display: block; width: 100%; filter: brightness(0) invert(1); }
+    .compact-final-brand span { min-width: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(4px,1.05vw,7px); line-height: 1.05; }
+    .compact-final-brand strong { display: block; font-size: clamp(8px,2.1vw,13px); }
     .compact-final-flags { bottom: 0; width: clamp(17px,4vw,42px); max-height: clamp(9px,2.5vh,22px); }
     .compact-final-match { position: absolute; inset: 50% 2px auto; transform: translateY(-50%); }
     .compact-final-match .compact-card { height: auto; }
-    .dark .compact-final-stars { filter: brightness(0) invert(1); }
+    .dark .compact-final-brand img { filter: brightness(0) invert(1); }
     .champion-banner { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 3px 0 0; padding: 5px 3px; border-radius: 12px; color: #854D0E; background: linear-gradient(110deg,rgba(253,230,138,.2),rgba(250,204,21,.36),rgba(253,230,138,.2)); font-size: clamp(8px,1vw,13px); line-height: 1.15; animation: champion-reveal .7s cubic-bezier(.2,1.5,.4,1) both; }
     .dark .champion-banner { color: #FDE68A; background: linear-gradient(110deg,rgba(120,53,15,.2),rgba(202,138,4,.28),rgba(120,53,15,.2)); }
     .champion-crown { display: inline-block; font-size: 1.25em; transform-origin: 50% 80%; animation: crown-bounce .9s .15s ease-in-out both; }
@@ -200,19 +210,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .domino-backdrop {
       background-image:
-        linear-gradient(180deg, rgba(23, 37, 84, 0.05) 0%, rgba(246, 248, 251, 0) 320px),
-        radial-gradient(ellipse at 12% 18%,rgba(96,165,250,.15),transparent 28%),
-        radial-gradient(ellipse at 88% 82%,rgba(251,191,36,.12),transparent 25%),
-        radial-gradient(rgba(15, 23, 42, 0.07) 1.2px, transparent 1.2px);
-      background-size: 100% 100%,100% 100%,26px 26px;
+        linear-gradient(135deg,rgba(255,236,218,.13) 0%,transparent 36%,rgba(65,8,24,.25) 100%),
+        radial-gradient(ellipse at 14% 12%,rgba(255,178,151,.23),transparent 32%),
+        radial-gradient(ellipse at 86% 88%,rgba(251,191,36,.14),transparent 30%),
+        radial-gradient(rgba(255,245,238,.085) 1.2px,transparent 1.2px);
+      background-color: #9F2638;
+      background-size: 100% 100%,100% 100%,100% 100%,26px 26px;
     }
     .dark .domino-backdrop {
       background-image:
-        linear-gradient(180deg, rgba(29, 78, 216, 0.22) 0%, rgba(17, 19, 27, 0) 340px),
-        radial-gradient(ellipse at 14% 20%,rgba(96,165,250,.12),transparent 30%),
-        radial-gradient(ellipse at 86% 78%,rgba(129,140,248,.11),transparent 28%),
-        radial-gradient(rgba(183, 196, 255, 0.09) 1.2px, transparent 1.2px);
-      background-size: 100% 100%,100% 100%,26px 26px;
+        linear-gradient(135deg,rgba(255,202,183,.08) 0%,transparent 38%,rgba(0,0,0,.3) 100%),
+        radial-gradient(ellipse at 14% 12%,rgba(165,55,68,.2),transparent 34%),
+        radial-gradient(ellipse at 86% 88%,rgba(145,72,58,.15),transparent 32%),
+        radial-gradient(rgba(255,224,220,.065) 1.2px,transparent 1.2px);
+      background-color: #3D1420;
+      background-size: 100% 100%,100% 100%,100% 100%,26px 26px;
     }
   </style>
 
@@ -236,6 +248,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .dark .domino-floater { --tile-surface: rgba(30,38,64,.96); --tile-edge: rgba(183,196,255,.38); --tile-pip: rgba(207,218,255,.96); box-shadow: 0 5px 0 rgba(0,0,0,.32),0 14px 28px rgba(0,0,0,.34); }
     .public-floating .domino-floater { opacity: .28; }
     .subtle-floating .domino-floater { opacity: .14; }
+    .public-floating .domino-floater { --tile-edge: rgba(255,241,231,.5); --tile-pip: rgba(117,27,43,.9); background: linear-gradient(180deg,var(--tile-surface) 0 49%,rgba(117,27,43,.34) 49% 51%,var(--tile-surface) 51%); box-shadow: 0 5px 0 rgba(68,10,26,.24),0 14px 28px rgba(48,5,17,.24); }
+    .dark .public-floating .domino-floater { --tile-surface: rgba(77,30,43,.96); --tile-pip: rgba(255,230,212,.92); }
     .domino-floater:nth-child(1) { left: 3%; top: 20%; --tile-angle: -13deg; --float-delay: -2s; }
     .domino-floater:nth-child(2) { left: 12%; bottom: 8%; --tile-angle: 9deg; --float-delay: -5s; }
     .domino-floater:nth-child(3) { right: 4%; top: 18%; --tile-angle: 14deg; --float-delay: -3s; }
@@ -364,7 +378,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     grid.classList.toggle('is-compact', compact);
     if (compact) {
       grid.innerHTML = matches.map((match, index) => match.id === 'P-31'
-        ? `<div class="compact-final-cell"><img class="compact-final-stars" src="/assets/public-stars.png" alt=""><div class="compact-final-match">${matchCard(match, index, true)}</div><img class="compact-final-flags" src="/assets/public-flags.png" alt="Bandera y escudo"></div>`
+        ? `<div class="compact-final-cell"><div class="compact-final-brand"><span>Noches Americanas<br>Dominó &amp; Diálogo</span><img src="/assets/public-stars.png" alt=""><span>Freedom<strong>250</strong></span></div><div class="compact-final-match">${matchCard(match, index, true)}</div><img class="compact-final-flags" src="/assets/public-flags.png" alt="Bandera y escudo"></div>`
         : matchCard(match, index, true)).join('');
       return;
     }
@@ -381,7 +395,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     ];
     grid.innerHTML = columns.map((column) => `<section class="bracket-column ${column.center ? 'final-column' : ''}">
       <h2 class="bracket-column-title text-light-on-surface dark:text-dark-on-surface">${column.title}</h2>
-      ${column.center ? '<div class="final-art final-stars" aria-hidden="true"><img src="/assets/public-stars.png" alt=""></div>' : ''}
+      ${column.center ? '<div class="final-art final-brand"><span class="final-brand-copy final-brand-left">Noches Americanas<br>Dominó &amp; Diálogo</span><img src="/assets/public-stars.png" alt="Estrellas de la composición"><span class="final-brand-copy final-brand-right">Freedom<strong>250</strong></span></div>' : ''}
       <div class="bracket-column-matches">${column.ids.map((id, index) => matchCard(byId.get(id), index)).join('')}</div>
       ${column.center && byId.get('P-31')?.winner ? `<p class="champion-banner"><span class="champion-crown" aria-hidden="true">👑</span><span>¡Campeones! ${esc(byId.get('P-31').winner)}</span><span aria-hidden="true">🏆</span></p>` : ''}
       ${column.center ? '<div class="final-art final-flags" aria-label="Bandera estadounidense y escudo de Cuba"><img src="/assets/public-flags.png" alt="Bandera estadounidense y escudo de Cuba"></div>' : ''}
