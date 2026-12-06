@@ -144,9 +144,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     #bracket-view > section { min-height: 0; overflow: hidden; }
     #bracket-grid { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)) minmax(0,3fr) repeat(4,minmax(0,1fr)); gap: 3px; }
     .bracket-column { min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 3px; padding: 2px; }
-    .bracket-column-title { flex: 0 0 auto; margin: 0; text-align: center; font-size: clamp(8px, 0.9vw, 14px); line-height: 1.1; }
+    .bracket-column-title { flex: 0 0 auto; margin: 0; padding: 3px 7px; border: 1px solid rgba(255,255,255,.8); border-radius: 999px; background: linear-gradient(180deg,#FFFCFA,#F7EDE8); color: #00205B !important; box-shadow: 0 2px 7px rgba(0,32,91,.14); text-align: center; font-size: clamp(8px, 0.9vw, 14px); line-height: 1.1; }
+    .dark .bracket-column-title { border-color: rgba(255,255,255,.16); background: linear-gradient(180deg,rgba(0,32,91,.72),rgba(0,32,91,.4)); color: #F7F9FF !important; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
     .bracket-column-matches { min-height: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 2px; }
-    .match-card { min-width: 0; overflow: hidden; border: 1px solid rgba(100,116,139,.27); border-radius: 11px; background: linear-gradient(145deg,#fff 0%,#F5F8FB 100%); box-shadow: 0 2px 0 rgba(0,32,91,.12),0 5px 12px rgba(15,23,42,.11); transition: transform .24s ease, box-shadow .24s ease; animation: card-arrive .42s both; animation-delay: calc(var(--card-order,0) * 12ms); }
+    .match-card { min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.94); border-radius: 12px; background: linear-gradient(145deg,#FFFFFF 0%,#FFF9F5 68%,#F5F7FB 100%); box-shadow: 0 2px 0 rgba(0,32,91,.13),0 6px 14px rgba(48,15,22,.13); transition: transform .24s ease, box-shadow .24s ease; animation: card-arrive .42s both; animation-delay: calc(var(--card-order,0) * 12ms); }
     .match-card:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(0,32,91,.16),0 9px 18px rgba(15,23,42,.16); }
     .dark .match-card { border-color: rgba(183,196,255,.2); background: linear-gradient(145deg,#242838 0%,#191D2A 100%); box-shadow: 0 2px 0 rgba(0,0,0,.32),0 6px 14px rgba(0,0,0,.22); }
     .match-card-id { margin: 0; padding: 3px 5px 1px; color: #64748B; font: 700 clamp(7px, 0.65vw, 10px)/1.1 sans-serif; letter-spacing: .025em; }
@@ -154,13 +155,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .match-player { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; padding: 3px 5px; border-top: 1px solid #E5EBF3; color: #0F172A; font: 500 clamp(7px, 0.7vw, 11px)/1.15 sans-serif; }
     .dark .match-player { border-color: #434655; color: #E2E1ED; }
     .match-player-name { min-width: 0; overflow-wrap: anywhere; }
-    .match-player.is-winner { background: linear-gradient(90deg,#E5EAF2,#F3F5F9); font-weight: 700; }
+    .match-player.is-winner { background: linear-gradient(90deg,#DDE5F0,#F2F5FA); font-weight: 700; }
     .dark .match-player.is-winner { background: #00205B; }
     .compact-card { display: flex; flex-direction: column; justify-content: center; height: 100%; }
     .compact-card .match-card-id { text-align: center; font-size: clamp(7px, 1.8vw, 10px); }
     .compact-card .match-player { font-size: clamp(7px, 1.7vw, 10px); }
-    .final-column { position: relative; border: 1px solid rgba(255,225,199,.34); border-radius: 18px; padding: 7px 8px; background: radial-gradient(ellipse at 50% 0%,rgba(255,232,206,.23),transparent 65%),radial-gradient(ellipse at 85% 85%,rgba(0,32,91,.18),transparent 55%),rgba(120,8,31,.1); }
-    .final-column .bracket-column-title { color: #FFF1E7; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(55,4,19,.4); }
+    .final-column { position: relative; border: 1px solid rgba(255,245,238,.5); border-radius: 20px; padding: 7px 8px; background: linear-gradient(155deg,rgba(255,245,238,.2),rgba(0,32,91,.15) 56%,rgba(80,4,22,.18)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(72,4,24,.12); }
+    .final-column .bracket-column-title { border-color: rgba(255,255,255,.32); background: linear-gradient(100deg,rgba(0,32,91,.7),rgba(0,32,91,.48)); color: #FFF8F2 !important; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(55,4,19,.4); }
     .dark .final-column { border-color: rgba(255,205,186,.25); background: radial-gradient(ellipse at 50% 0%,rgba(190,72,80,.2),transparent 65%),radial-gradient(ellipse at 85% 85%,rgba(0,32,91,.26),transparent 55%),rgba(24,7,17,.24); }
     .dark .final-column .bracket-column-title { color: #FFE1D5; }
     .final-column .bracket-column-matches { align-items: center; }
@@ -210,10 +211,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .domino-backdrop {
       background-image:
-        linear-gradient(135deg,rgba(255,236,218,.13) 0%,transparent 36%,rgba(0,32,91,.19) 100%),
-        radial-gradient(ellipse at 14% 12%,rgba(255,178,151,.23),transparent 32%),
-        radial-gradient(ellipse at 86% 88%,rgba(0,32,91,.22),transparent 30%),
-        radial-gradient(rgba(255,245,238,.085) 1.2px,transparent 1.2px);
+        linear-gradient(135deg,rgba(255,255,255,.2) 0%,transparent 34%,rgba(0,32,91,.2) 100%),
+        radial-gradient(ellipse at 16% 9%,rgba(255,203,187,.36),transparent 35%),
+        radial-gradient(ellipse at 86% 88%,rgba(0,32,91,.24),transparent 34%),
+        radial-gradient(rgba(255,250,247,.11) 1.2px,transparent 1.2px);
       background-color: #BF0A30;
       background-size: 100% 100%,100% 100%,100% 100%,26px 26px;
     }
