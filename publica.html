@@ -4,9 +4,7 @@
   <link rel="icon" type="image/png" href="/favicon.png?v=2">
   <link rel="icon" type="image/svg+xml" href="/domino.svg?v=2">
   <title>Torneo de Dominó — Pantalla Pública</title>
-  <script>
-    try { if (localStorage.getItem('torneo-domino-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (_) {}
-  </script>
+  <script>document.documentElement.classList.add('dark');</script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -165,25 +163,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .final-column .bracket-column-title { color: #FFF8F2 !important; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(0,32,91,.72); }
     .dark .final-column .bracket-column-title { color: #FFE1D5; }
     .final-column .bracket-column-matches { align-items: center; }
-    .final-column .match-card { width: 33.333%; border-color: rgba(255,230,212,.5); box-shadow: 0 3px 0 rgba(0,32,91,.18),0 10px 24px rgba(49,8,20,.2); }
+    .final-column .match-card { width: 33.333%; }
     .final-art { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; width: 100%; pointer-events: none; }
-    .final-brand { display: grid; grid-template-columns: minmax(0,1fr) clamp(76px,9.5vw,136px) minmax(0,1fr); align-items: center; gap: clamp(3px,.5vw,8px); width: 100%; flex: 0 0 auto; margin: 3px 0; color: #FFF8F2; text-align: center; text-shadow: 0 2px 7px rgba(49,4,15,.36); }
+    .final-brand { display: grid; grid-template-columns: minmax(0,1fr) clamp(88px,13vw,180px) minmax(0,1fr); align-items: center; gap: clamp(3px,.5vw,8px); width: 100%; flex: 0 0 auto; margin: 3px 0; color: #FFF8F2; text-align: center; text-shadow: 0 2px 7px rgba(49,4,15,.36); }
     .final-brand-copy { min-width: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(7px,.78vw,11px); font-weight: 600; line-height: 1.18; }
     .final-brand-left { text-align: right; }
     .final-brand-right { text-align: left; }
     .final-brand-right strong { display: block; font-size: clamp(19px,2.2vw,31px); line-height: .95; }
-    .final-brand img { display: block; width: 100%; max-height: min(19vh,145px); object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(65,13,26,.35)); }
+    .final-brand img { display: block; width: 100%; max-height: min(22vh,180px); object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(65,13,26,.35)); }
     .final-flags img { display: block; width: clamp(42px,6.4vw,92px); max-height: min(8vh,64px); object-fit: contain; filter: drop-shadow(0 3px 5px rgba(15,23,42,.2)); }
     .dark .final-brand img { filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(65,13,26,.4)); }
     .compact-final-cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
     .compact-final-flags { position: absolute; left: 50%; z-index: 1; display: block; height: auto; object-fit: contain; transform: translateX(-50%); pointer-events: none; }
-    .compact-final-brand { position: absolute; top: 0; left: 1px; right: 1px; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) clamp(13px,5vw,26px) minmax(0,1fr); align-items: center; gap: 1px; color: #FFF8F2; text-align: center; text-shadow: 0 1px 3px rgba(49,4,15,.55); pointer-events: none; }
+    .compact-final-brand { position: absolute; top: 0; left: 1px; right: 1px; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) clamp(18px,7vw,36px) minmax(0,1fr); align-items: center; gap: 1px; color: #FFF8F2; text-align: center; text-shadow: 0 1px 3px rgba(49,4,15,.55); pointer-events: none; }
     .compact-final-brand img { display: block; width: 100%; filter: brightness(0) invert(1); }
     .compact-final-brand span { min-width: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(4px,1.05vw,7px); line-height: 1.05; }
     .compact-final-brand strong { display: block; font-size: clamp(8px,2.1vw,13px); }
     .compact-final-flags { bottom: 0; width: clamp(17px,4vw,42px); max-height: clamp(9px,2.5vh,22px); }
-    .compact-final-match { position: absolute; inset: 50% 2px auto; transform: translateY(-50%); }
-    .compact-final-match .compact-card { height: auto; }
+    .compact-final-match { position: absolute; inset: 0 2px; }
+    .compact-final-match .compact-card { height: 100%; padding-top: clamp(10px,2.2vh,19px); padding-bottom: clamp(8px,1.6vh,14px); }
     .dark .compact-final-brand img { filter: brightness(0) invert(1); }
     .champion-banner { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; margin: 3px 0 0; padding: 5px 3px; border-radius: 12px; color: #FFFFFF !important; background: linear-gradient(110deg,rgba(253,230,138,.2),rgba(250,204,21,.36),rgba(253,230,138,.2)); font-size: clamp(8px,1vw,13px); line-height: 1.15; animation: champion-reveal .7s cubic-bezier(.2,1.5,.4,1) both; }
     .dark .champion-banner { color: #FDE68A; background: linear-gradient(110deg,rgba(120,53,15,.2),rgba(202,138,4,.28),rgba(120,53,15,.2)); }
@@ -209,6 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #bracket-view { padding: 3px; }
       .bracket-column-title { font-size: 8px; }
     }
+    @media (max-height: 500px) { .compact-final-match .compact-card { padding-top: 8px; padding-bottom: 6px; } .compact-final-match .match-player { padding-top: 1px; padding-bottom: 1px; } }
     .domino-backdrop {
       background-image:
         linear-gradient(135deg,rgba(216,15,54,.16) 0%,transparent 40%,rgba(0,32,91,.27) 100%),
@@ -290,12 +289,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md">Campeón definido</span>
           </span>
 
-          <!-- Alternar modo claro / oscuro -->
           <a href="index.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">Inicio</a>
-          <button id="theme-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cambiar entre modo claro y modo oscuro" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">
-            <svg id="theme-icon-moon" class="w-5 h-5 shrink-0 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-            <svg id="theme-icon-sun" class="w-5 h-5 shrink-0 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-          </button>
         </div>
       </div>
     </header>
@@ -393,7 +387,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </section>`).join('');
   }
 
-  document.getElementById('theme-toggle-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
   async function refreshFromServer() {
     try {
       const response = await fetch('/api/torneo', { cache: 'no-store' });
@@ -417,21 +410,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   refreshFromServer();
   window.setInterval(refreshFromServer, 1500);
 })();
-  </script>
-
-
-
-  <script>
-    (function sincronizarTemaEntrePantallas() {
-      const key = 'torneo-domino-theme';
-      const button = document.getElementById('theme-toggle-btn');
-      const apply = (value) => document.documentElement.classList.toggle('dark', value === 'dark');
-      try { apply(localStorage.getItem(key)); } catch (_) {}
-      if (button) button.addEventListener('click', () => {
-        const value = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-        try { localStorage.setItem(key, value); } catch (_) {}
-      });
-      window.addEventListener('storage', (event) => { if (event.key === key) apply(event.newValue); });
-    })();
   </script>
 </body></html>
