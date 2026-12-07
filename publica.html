@@ -162,7 +162,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .final-column { position: relative; z-index: 2; overflow: visible; border: 0; border-radius: 0; padding: 2px; background: transparent; box-shadow: none; }
     .final-column .bracket-column-title { color: #FFF8F2 !important; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(0,32,91,.72); }
     .dark .final-column .bracket-column-title { color: #FFE1D5; }
-    .final-column .bracket-column-matches { align-items: stretch; }
+    .final-column .bracket-column-matches { flex: 0 0 auto; margin-top: calc(18px + min(13vw,22vh,180px)); align-items: stretch; }
+    .final-column .final-flags { margin-top: auto; }
     .final-art { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; width: 100%; pointer-events: none; }
     .final-brand { position: absolute; z-index: 2; top: 30px; left: 50%; display: grid; grid-template-columns: minmax(0,1fr) clamp(88px,13vw,180px) minmax(0,1fr); align-items: center; gap: clamp(3px,.5vw,8px); width: calc(300% + var(--bracket-column-gap) + var(--bracket-column-gap)); transform: translateX(-50%); color: #FFF8F2; text-align: center; text-shadow: 0 2px 7px rgba(49,4,15,.36); pointer-events: none; }
     .final-brand-copy { min-width: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(7px,.78vw,11px); font-weight: 600; line-height: 1.18; }
