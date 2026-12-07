@@ -148,14 +148,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .bracket-column-matches { min-height: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 2px; }
     .match-card { min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.94); border-radius: 12px; background: linear-gradient(145deg,#FFFFFF 0%,#FFF9F5 68%,#F5F7FB 100%); box-shadow: 0 2px 0 rgba(0,32,91,.13),0 6px 14px rgba(48,15,22,.13); transition: transform .24s ease, box-shadow .24s ease; animation: card-arrive .42s both; animation-delay: calc(var(--card-order,0) * 12ms); }
     .match-card:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(0,32,91,.16),0 9px 18px rgba(15,23,42,.16); }
-    .dark .match-card { border-color: rgba(183,196,255,.2); background: linear-gradient(145deg,#242838 0%,#191D2A 100%); box-shadow: 0 2px 0 rgba(0,0,0,.32),0 6px 14px rgba(0,0,0,.22); }
+    .dark .match-card { border-color: rgba(111,145,194,.58); background: linear-gradient(145deg,#183B72 0%,#0B2A5D 100%); box-shadow: 0 2px 0 rgba(0,32,91,.82),0 6px 14px rgba(0,0,0,.24); }
     .match-card-id { margin: 0; padding: 3px 5px 1px; color: #64748B; font: 700 clamp(7px, 0.65vw, 10px)/1.1 sans-serif; letter-spacing: .025em; }
-    .dark .match-card-id { color: #C4C5D7; }
+    .dark .match-card-id { color: #D7E3F5; }
     .match-player { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-width: 0; padding: 3px 5px; border-top: 1px solid #E5EBF3; color: #0F172A; font: 500 clamp(7px, 0.7vw, 11px)/1.15 sans-serif; }
-    .dark .match-player { border-color: #434655; color: #E2E1ED; }
+    .dark .match-player { border-color: rgba(201,215,239,.22); color: #F4F7FC; }
     .match-player-name { min-width: 0; overflow-wrap: anywhere; }
     .match-player.is-winner { background: linear-gradient(90deg,#DDE5F0,#F2F5FA); font-weight: 700; }
-    .dark .match-player.is-winner { background: #00205B; }
+    .dark .match-player.is-winner { background: linear-gradient(90deg,#173B70,#214F91); }
     .compact-card { display: flex; flex-direction: column; justify-content: center; height: 100%; }
     .compact-card .match-card-id { text-align: center; font-size: clamp(7px, 1.8vw, 10px); }
     .compact-card .match-player { font-size: clamp(7px, 1.7vw, 10px); }
