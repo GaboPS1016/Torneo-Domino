@@ -289,7 +289,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md">Campeón definido</span>
           </span>
 
-          <a href="campeon.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">Campeón</a>
+          <a id="champion-screen-link" href="campeon.html" class="hidden inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">Campeón</a>
+          <a href="index.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">Inicio</a>
         </div>
       </div>
     </header>
@@ -353,6 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const matches = Array.isArray(state.matches) ? state.matches : [];
     const published = Boolean(state.published && matches.length === 31);
     const finalWinner = matches.find((item) => item.id === 'P-31')?.winner;
+    document.getElementById('champion-screen-link').classList.toggle('hidden', !finalWinner);
     const manualReturn = sessionStorage.getItem('torneo-manual-return') === '1';
     if (manualReturn) sessionStorage.removeItem('torneo-manual-return');
     if (published && finalWinner && !manualReturn) {
