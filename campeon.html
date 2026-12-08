@@ -14,10 +14,14 @@
     body { min-height: 100vh; min-height: 100dvh; overflow: hidden; background: #BE0A2F; }
     .backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.14),transparent 33%),radial-gradient(ellipse at 86% 86%,rgba(0,32,91,.38),transparent 38%),linear-gradient(135deg,rgba(124,0,29,.22),transparent 48%,rgba(0,32,91,.17)); }
     .tile { position: absolute; width: clamp(32px,4vw,60px); height: clamp(58px,7vw,104px); border: 1px solid rgba(0,32,91,.55); border-radius: 12px; background: linear-gradient(#fff 0 49%,rgba(0,32,91,.3) 49% 51%,#fff 51%); box-shadow: 0 5px 0 rgba(0,32,91,.28),0 14px 28px rgba(0,32,91,.2); opacity: .38; animation: drift 9s ease-in-out infinite; }
-    .tile::before,.tile::after { content: ''; position: absolute; left: 18%; width: 64%; height: 28%; background: radial-gradient(circle at 20% 20%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 80% 20%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 20% 80%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 80% 80%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px); }
+    .tile::before,.tile::after { content: ''; position: absolute; left: 18%; width: 64%; height: 28%; background: radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px); }
     .tile::before { top: 10%; }.tile::after { bottom: 10%; }
-    .tile:nth-child(2)::before { background: radial-gradient(circle at 20% 20%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 80% 20%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 20% 80%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 80% 80%,#00205B 0 2px,transparent 2.8px); }
-    .tile:nth-child(3)::before,.tile:nth-child(4)::after { background: radial-gradient(circle at 50% 20%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 20% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 80% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 50% 80%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="1"]::before,.tile[data-bottom="1"]::after { background: radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="2"]::before,.tile[data-bottom="2"]::after { background: radial-gradient(circle at 22% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 78%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="3"]::before,.tile[data-bottom="3"]::after { background: radial-gradient(circle at 22% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 78%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="4"]::before,.tile[data-bottom="4"]::after { background: radial-gradient(circle at 22% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 22% 78%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 78%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="5"]::before,.tile[data-bottom="5"]::after { background: radial-gradient(circle at 22% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 22%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 50% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 22% 78%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 78%,#00205B 0 2px,transparent 2.8px); }
+    .tile[data-top="6"]::before,.tile[data-bottom="6"]::after { background: radial-gradient(circle at 22% 18%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 18%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 22% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 50%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 22% 82%,#00205B 0 2px,transparent 2.8px),radial-gradient(circle at 78% 82%,#00205B 0 2px,transparent 2.8px); }
     .tile:nth-child(1) { top: 20%; left: 4%; transform: rotate(-12deg); }.tile:nth-child(2) { right: 6%; top: 17%; transform: rotate(13deg); animation-delay: -3s; }.tile:nth-child(3) { left: 14%; bottom: 8%; transform: rotate(8deg); animation-delay: -5s; }.tile:nth-child(4) { right: 15%; bottom: 8%; transform: rotate(-9deg); animation-delay: -2s; }
     @keyframes drift { 50% { translate: 0 -12px; rotate: 3deg; } }
     .shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; }
@@ -52,11 +56,11 @@
   </style>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i></div>
+  <div class="backdrop" aria-hidden="true"><i class="tile" data-top="1" data-bottom="5"></i><i class="tile" data-top="6" data-bottom="3"></i><i class="tile" data-top="2" data-bottom="4"></i><i class="tile" data-top="blank" data-bottom="6"></i></div>
   <div class="shell">
     <header>
       <div class="identity"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="4" y1="12" x2="20" y2="12"></line><circle cx="9" cy="7" r="1.2" fill="currentColor"></circle><circle cx="15" cy="7" r="1.2" fill="currentColor"></circle><circle cx="12" cy="17" r="1.2" fill="currentColor"></circle></svg></div><div><h1>Torneo de Dominó</h1><p>Pareja ganadora</p></div></div>
-      <a class="home" href="publica.html">Ver torneo</a>
+      <a class="home" href="publica.html" onclick="sessionStorage.setItem('torneo-manual-return','1')">Ver torneo</a>
     </header>
     <main>
       <section id="celebration" class="celebration" aria-live="polite" aria-label="Pareja ganadora">

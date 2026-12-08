@@ -353,7 +353,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const matches = Array.isArray(state.matches) ? state.matches : [];
     const published = Boolean(state.published && matches.length === 31);
     const finalWinner = matches.find((item) => item.id === 'P-31')?.winner;
-    if (published && finalWinner) {
+    const manualReturn = sessionStorage.getItem('torneo-manual-return') === '1';
+    if (manualReturn) sessionStorage.removeItem('torneo-manual-return');
+    if (published && finalWinner && !manualReturn) {
       window.location.replace('campeon.html');
       return;
     }

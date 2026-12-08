@@ -387,6 +387,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <button id="add-pair-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">
               <span data-design-text-token="label-lg">Agregar pareja</span>
             </button>
+            <button id="shuffle-pairs-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg" title="Mezclar el orden de las parejas entre los puestos 01 y 32">
+              <span aria-hidden="true">🔀</span><span>Permutar 32 parejas</span>
+            </button>
             <button id="generate-bracket-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="5" rx="1"></rect><rect x="15" y="3" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M9 5.5h6"></path><path d="M12 5.5v13h3"></path></svg>
               <span data-design-text-token="label-lg">Generar 31 partidas</span>
@@ -691,6 +694,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (state.matches.length) return alert('No se pueden cambiar las parejas después de generar las llaves.');
       state.pairs.push(name);
       input.value = '';
+      persist();
+    });
+    $('#shuffle-pairs-btn').addEventListener('click', () => {
+      if (state.pairs.length !== 32) return alert('Debes tener las 32 parejas inscritas para permutarlas.');
+      if (state.matches.length && !confirm('Permutar cambiará las parejas de los puestos 01–32 y reiniciará todas las partidas y resultados. ¿Continuar?')) return;
+      for (let index = state.pairs.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [state.pairs[index], state.pairs[other]] = [state.pairs[other], state.pairs[index]];
+      }
+      if (state.matches.length) {
+        state.matches = makeMatches();
+        state.published = false;
+        selectedRound = 'ronda1';
+      }
       persist();
     });
     $('#new-pair-input').addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); $('#add-pair-btn').click(); } });
