@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#BE0A2F">
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="/domino.svg?v=2">
+  <title>¡Pareja ganadora! — Torneo de Dominó</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #BE0A2F; color: #fff; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body { min-height: 100vh; min-height: 100dvh; overflow: hidden; background: #BE0A2F; }
+    .backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.14),transparent 33%),radial-gradient(ellipse at 86% 86%,rgba(0,32,91,.38),transparent 38%),linear-gradient(135deg,rgba(124,0,29,.22),transparent 48%,rgba(0,32,91,.17)); }
+    .tile { position: absolute; width: clamp(32px,4vw,60px); height: clamp(58px,7vw,104px); border: 1px solid rgba(0,32,91,.55); border-radius: 12px; background: linear-gradient(#fff 0 49%,rgba(0,32,91,.3) 49% 51%,#fff 51%); box-shadow: 0 5px 0 rgba(0,32,91,.28),0 14px 28px rgba(0,32,91,.2); opacity: .38; animation: drift 9s ease-in-out infinite; }
+    .tile::before,.tile::after { content: '•••'; position: absolute; left: 0; width: 100%; color: #00205B; text-align: center; font-size: clamp(12px,1.4vw,20px); letter-spacing: .13em; }
+    .tile::before { top: 8%; }.tile::after { bottom: 8%; transform: rotate(180deg); }
+    .tile:nth-child(1) { top: 20%; left: 4%; transform: rotate(-12deg); }.tile:nth-child(2) { right: 6%; top: 17%; transform: rotate(13deg); animation-delay: -3s; }.tile:nth-child(3) { left: 14%; bottom: 8%; transform: rotate(8deg); animation-delay: -5s; }.tile:nth-child(4) { right: 15%; bottom: 8%; transform: rotate(-9deg); animation-delay: -2s; }
+    @keyframes drift { 50% { translate: 0 -12px; rotate: 3deg; } }
+    .shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(14px,3vw,40px); color: #fff; background: linear-gradient(110deg,#A9092A,#BE0A2F 48%,#A9092A); border-bottom: 2px solid rgba(255,232,212,.74); box-shadow: 0 6px 24px rgba(36,0,14,.18); }
+    .identity { display: flex; align-items: center; gap: 12px; }
+    .mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 10px; background: #00205B; font-size: 24px; box-shadow: 0 3px 8px rgba(0,0,0,.2); }
+    h1 { margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(19px,2.4vw,29px); }
+    header p { margin: 3px 0 0; color: #fff2e9; font-size: 14px; }
+    .home { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.52); border-radius: 8px; color: #fff; text-decoration: none; font-weight: 650; background: rgba(0,32,91,.58); }
+    .home:hover { background: #00205B; }
+    main { flex: 1; display: grid; place-items: center; min-height: 0; padding: clamp(18px,4vw,56px); }
+    .celebration { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(100%,850px); min-height: min(64vh,560px); padding: clamp(28px,6vw,72px); overflow: hidden; text-align: center; border: 2px solid rgba(255,255,255,.88); border-radius: clamp(24px,4vw,42px); background: linear-gradient(145deg,rgba(0,32,91,.9),rgba(4,26,66,.94) 56%,rgba(0,32,91,.86)); box-shadow: 0 12px 0 rgba(0,32,91,.35),0 28px 70px rgba(43,0,15,.35),inset 0 1px 0 rgba(255,255,255,.25); animation: reveal .8s cubic-bezier(.2,1.4,.4,1) both; }
+    .celebration::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255,255,255,.24); border-radius: inherit; pointer-events: none; }
+    .stars { position: absolute; top: -8%; left: 50%; width: clamp(135px,24vw,260px); opacity: .2; transform: translateX(-50%); filter: brightness(0) invert(1); }
+    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti i { position: absolute; top: -12%; width: 10px; height: 17px; border-radius: 2px; background: #fff; animation: fall var(--duration,5s) linear infinite; animation-delay: var(--delay,0s); transform: rotate(var(--angle,20deg)); }
+    .confetti i:nth-child(3n) { background: #BE0A2F; }.confetti i:nth-child(3n + 1) { background: #F7C948; }.confetti i:nth-child(3n + 2) { background: #fff; }
+    .confetti i:nth-child(1) { left: 7%; --duration: 4.7s; --delay: -2s; }.confetti i:nth-child(2) { left: 17%; --duration: 5.5s; --delay: -4s; }.confetti i:nth-child(3) { left: 28%; --duration: 4.2s; --delay: -1s; }.confetti i:nth-child(4) { left: 39%; --duration: 5.8s; --delay: -3s; }.confetti i:nth-child(5) { left: 50%; --duration: 4.5s; --delay: -2.5s; }.confetti i:nth-child(6) { left: 61%; --duration: 5.2s; --delay: -1.5s; }.confetti i:nth-child(7) { left: 72%; --duration: 4.3s; --delay: -3.5s; }.confetti i:nth-child(8) { left: 83%; --duration: 5.6s; --delay: -.5s; }.confetti i:nth-child(9) { left: 93%; --duration: 4.9s; --delay: -2.8s; }
+    .trophy { position: relative; z-index: 1; margin-bottom: 12px; font-size: clamp(56px,9vw,100px); line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.28)); animation: bounce 1.1s .3s ease-in-out both; }
+    .eyebrow { position: relative; z-index: 1; margin: 0 0 10px; color: #f7c948; font-size: clamp(13px,1.6vw,18px); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .headline { position: relative; z-index: 1; margin: 0; color: #fff; font-family: Georgia,"Times New Roman",serif; font-size: clamp(32px,7vw,72px); line-height: 1.04; text-wrap: balance; text-shadow: 0 4px 18px rgba(0,0,0,.24); }
+    .winner-name { position: relative; z-index: 1; max-width: 100%; margin: 20px 0 0; padding: 12px clamp(20px,4vw,42px); overflow-wrap: anywhere; border: 1px solid rgba(255,255,255,.8); border-radius: 16px; color: #fff; background: linear-gradient(110deg,#A9092A,#BE0A2F 48%,#A9092A); box-shadow: 0 7px 0 rgba(0,0,0,.22); font-family: Georgia,"Times New Roman",serif; font-size: clamp(25px,5.5vw,54px); font-weight: 700; }
+    .message { position: relative; z-index: 1; margin: 18px 0 0; color: #e8eef8; font-size: clamp(15px,2vw,21px); }
+    .flags { position: relative; z-index: 1; display: block; width: clamp(110px,22vw,210px); max-height: 80px; margin-top: 24px; object-fit: contain; filter: drop-shadow(0 4px 9px rgba(0,0,0,.24)); }
+    .loading { color: white; font-size: 18px; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes bounce { 0%,100% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-12px) rotate(-8deg) scale(1.12); } 70% { transform: translateY(-4px) rotate(7deg); } }
+    @keyframes fall { to { translate: 30px 115vh; rotate: 420deg; } }
+    @media (max-width: 600px) { header { padding: 10px 12px; gap: 8px; } .mark { width: 36px; height: 36px; font-size: 20px; } header p { font-size: 12px; } .home { min-height: 34px; padding: 0 10px; font-size: 13px; } main { padding: 16px; } .celebration { min-height: min(68vh,520px); padding: 34px 20px; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i></div>
+  <div class="shell">
+    <header>
+      <div class="identity"><div class="mark" aria-hidden="true">▰</div><div><h1>Torneo de Dominó</h1><p>Pareja ganadora</p></div></div>
+      <a class="home" href="index.html">Inicio</a>
+    </header>
+    <main>
+      <section id="celebration" class="celebration" aria-live="polite" aria-label="Pareja ganadora">
+        <p id="loading" class="loading">Buscando el resultado de la final…</p>
+        <div id="winner-content" hidden>
+          <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <img class="stars" src="/assets/public-stars.png" alt="">
+          <div class="trophy" aria-hidden="true">🏆</div>
+          <p class="eyebrow">¡Final completada!</p>
+          <h2 class="headline">¡Pareja ganadora!</h2>
+          <p id="winner-name" class="winner-name"></p>
+          <p class="message">¡Felicidades por conquistar el torneo!</p>
+          <img class="flags" src="/assets/public-flags.png" alt="Bandera estadounidense y escudo de Cuba">
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const loading = document.getElementById('loading');
+      const content = document.getElementById('winner-content');
+      const name = document.getElementById('winner-name');
+      let renderedWinner = '';
+      async function refreshWinner() {
+        try {
+          const response = await fetch('/api/torneo', { cache: 'no-store' });
+          if (!response.ok) throw new Error(`El servicio respondió ${response.status}.`);
+          const result = await response.json();
+          const matches = Array.isArray(result.state?.matches) ? result.state.matches : [];
+          const winner = matches.find((match) => match.id === 'P-31')?.winner;
+          if (!result.state?.published || matches.length !== 31 || !winner) {
+            window.location.replace('publica.html');
+            return;
+          }
+          if (winner !== renderedWinner) {
+            renderedWinner = String(winner);
+            name.textContent = renderedWinner;
+            loading.hidden = true;
+            content.hidden = false;
+          }
+        } catch (error) {
+          loading.textContent = 'No se pudo cargar el resultado. Volviendo a la pantalla pública…';
+          window.setTimeout(() => window.location.replace('publica.html'), 1800);
+          console.error(error);
+        }
+      }
+      refreshWinner();
+      window.setInterval(refreshWinner, 1500);
+    })();
+  </script>
+</body>
+</html>

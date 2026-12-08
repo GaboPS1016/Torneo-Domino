@@ -352,6 +352,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   function render(state) {
     const matches = Array.isArray(state.matches) ? state.matches : [];
     const published = Boolean(state.published && matches.length === 31);
+    const finalWinner = matches.find((item) => item.id === 'P-31')?.winner;
+    if (published && finalWinner) {
+      window.location.replace('campeon.html');
+      return;
+    }
     bracket.classList.toggle('hidden', !published);
     waiting.classList.toggle('hidden', published);
     const status = document.querySelectorAll('header [role="status"]');
